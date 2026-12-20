@@ -1,0 +1,57 @@
+/* common.css - made by WebBasic. Shared by every form. Edit "commonCss" in WebBasic to add your own. */
+.wb-page{margin:0;min-height:100vh;box-sizing:border-box;padding:24px;background:#e9e9e9;display:flex;align-items:flex-start;justify-content:center}
+.wb-form{position:relative;box-sizing:border-box;background:#f0f0f0;color:#000;border:1px solid #6e6e6e;box-shadow:0 8px 24px rgba(0,0,0,.18);font:9pt "Segoe UI",Tahoma,Arial,sans-serif;margin:0}
+.wb-form.no-frame{border:0;box-shadow:none}
+.wb-titlebar{height:30px;display:flex;align-items:center;padding-left:10px;background:#fff;border-bottom:1px solid #dcdcdc;user-select:none}
+.wb-titlebar span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wb-titlebar i{width:44px;height:30px;line-height:30px;text-align:center;font-style:normal}
+.wb-titlebar i:last-child:hover{background:#c42b1c;color:#fff}
+.wb-client{position:relative;overflow:hidden}
+.wb-client>*{position:absolute;box-sizing:border-box;margin:0;font:inherit;color:inherit}
+.wb-btn{background:#e1e1e1;border:1px solid #adadad;padding:0 6px;cursor:pointer;font:inherit;color:#000}
+.wb-btn:hover{background:#e5f1fb;border-color:#0078d7}
+.wb-btn:active{background:#cce4f7;border-color:#005499}
+.wb-btn:focus-visible,.wb-txt:focus,.wb-cbo:focus,.wb-lst:focus,.wb-date:focus,.wb-num:focus{outline:none;border-color:#0078d7;box-shadow:0 0 0 1px #0078d7}
+.wb-lbl{display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+.wb-txt,.wb-cbo,.wb-lst,.wb-date,.wb-num{background:#fff;border:1px solid #7a7a7a;padding:2px 4px;font:inherit;color:#000;border-radius:0}
+textarea.wb-txt{resize:none}
+.wb-chk,.wb-rdo{display:flex;align-items:center;gap:5px;white-space:nowrap;cursor:default}
+.wb-chk input,.wb-rdo input{margin:0;width:13px;height:13px;accent-color:#0078d7}
+.wb-cbo{padding:1px 2px}
+.wb-lst{padding:0}
+.wb-link{color:#0066cc;display:flex;align-items:center}
+.wb-pic{display:block;background:transparent}
+.wb-pic.fit-normal{object-fit:none;object-position:0 0}.wb-pic.fit-stretch{object-fit:fill}.wb-pic.fit-zoom{object-fit:contain}.wb-pic.fit-center{object-fit:none}.wb-pic.fit-cover{object-fit:cover}
+.wb-pic-empty{border:1px dashed #a0a0a0;display:flex;align-items:center;justify-content:center;color:#6e6e6e;background:#fafafa}
+.wb-prog{accent-color:#06b025}
+.wb-html{overflow:auto}
+.wb-grp{border:1px solid #c8c8c8;padding:0;min-width:0}
+.wb-grp legend{margin-left:6px;padding:0 3px}
+.wb-pnl{border:1px solid #a0a0a0}.wb-pnl.no-border{border:0}
+.wb-grid{background:#fff;border:1px solid #7a7a7a;overflow:auto}
+.wb-grid table{border-collapse:collapse;width:100%}
+.wb-grid th{position:sticky;top:0;background:#f5f5f5;border:1px solid #d0d0d0;font-weight:normal;text-align:left;padding:3px 6px;white-space:nowrap}
+.wb-grid td{border:1px solid #e5e5e5;padding:3px 6px;white-space:nowrap}
+.wb-grid tbody tr:hover td{background:#e5f3ff}
+.wb-grid tr.wb-sel td{background:#cce8ff}
+.wb-disabled,[disabled]{opacity:.55}
+.wb-msg{position:absolute;left:12px;right:12px;bottom:8px;padding:6px 10px;background:#dff6dd;border:1px solid #9fd89f;color:#0f5f0f}
+.wb-mb-back{position:fixed;inset:0;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}
+.wb-mb{background:#fff;border:1px solid #6e6e6e;box-shadow:0 12px 32px rgba(0,0,0,.3);min-width:260px;max-width:440px;font:9pt "Segoe UI",Tahoma,Arial,sans-serif;color:#000}
+.wb-mb-title{padding:8px 12px;border-bottom:1px solid #dcdcdc}
+.wb-mb-text{padding:18px 16px;white-space:pre-wrap;word-break:break-word}
+.wb-mb-buttons{display:flex;justify-content:flex-end;gap:8px;padding:10px 12px;background:#f0f0f0}
+.wb-mb-buttons .wb-btn{min-width:75px;height:26px}
+@media (max-width:600px){
+  .wb-page{padding:0;display:block;background:#f0f0f0}
+  .wb-form{width:auto!important;border:0;box-shadow:none;font-size:16px}
+  .wb-titlebar i{display:none}
+  .wb-client{display:flex;flex-direction:column;gap:10px;padding:16px;height:auto!important;overflow:visible}
+  .wb-client>*{position:static!important;width:100%!important;height:auto!important;min-height:44px}
+  .wb-lbl{min-height:0!important;white-space:normal;margin-bottom:-6px;font-weight:600}
+  .wb-grp,.wb-pnl{min-height:0!important;border:0;border-top:1px solid #c8c8c8;padding-top:6px}
+  .wb-lst{min-height:120px!important}.wb-grid{min-height:160px!important;max-height:60vh}
+  .wb-pic{min-height:160px!important}
+  .wb-txt,.wb-cbo,.wb-lst,.wb-date,.wb-num{font-size:16px}
+  .wb-msg{position:static}
+}

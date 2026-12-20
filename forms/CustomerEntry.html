@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer entry</title>
+<link rel="stylesheet" href="../common.css">
+<link rel="stylesheet" href="CustomerEntry.css">
+<script src="../config/config.js"></script>
+<script src="../common.js" defer></script>
+<script src="CustomerEntry.js" defer></script>
+</head>
+<body class="wb-page">
+<!-- ===== YOUR HTML (top): kept exactly as you write it ===== -->
+
+<!-- ===== GENERATED: rewritten by WebBasic on every save ===== -->
+<div id="CustomerEntry" class="wb-form">
+  <div class="wb-titlebar"><span>Customer entry</span><i aria-hidden="true">&#8211;</i><i aria-hidden="true">&#9633;</i><i aria-hidden="true">&#10005;</i></div>
+  <div class="wb-client">
+    <fieldset id="grpOptions" class="wb-grp"><legend>Options</legend></fieldset>
+    <label id="lblName" class="wb-lbl">Customer name:</label>
+    <input id="txtName" data-field="customers.name" class="wb-txt" type="text" value="" placeholder="Full name">
+    <label id="lblEmail" class="wb-lbl">Email:</label>
+    <input id="txtEmail" data-field="customers.email" class="wb-txt" type="text" value="">
+    <label id="lblType" class="wb-lbl">Customer type:</label>
+    <select id="cboType" data-field="customers.type" class="wb-cbo"><option selected>Retail</option><option>Wholesale</option><option>Online</option></select>
+    <label id="chkNewsletter" data-field="customers.newsletter" class="wb-chk"><input type="checkbox"><span>Send newsletter</span></label>
+    <label id="chkVip" data-field="customers.vip" class="wb-chk"><input type="checkbox"><span>VIP customer</span></label>
+    <div id="picCustomer" class="wb-pic wb-pic-empty" role="img" aria-label="Customer photo"><span></span></div>
+    <div id="dgvCustomers" class="wb-grid" data-columns="id,name,email,type"><table><thead><tr><th>id</th><th>name</th><th>email</th><th>type</th></tr></thead><tbody></tbody></table></div>
+    <button id="btnNew" class="wb-btn" type="button">New</button>
+    <button id="btnSave" class="wb-btn" type="button">Save</button>
+    <button id="btnDelete" class="wb-btn" type="button">Delete</button>
+  </div>
+</div>
+</body>
+</html>
