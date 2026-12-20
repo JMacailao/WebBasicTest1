@@ -487,7 +487,7 @@
       "fontSize": 9,
       "opacity": 100,
       "radius": 0,
-      "showTitleBar": true,
+      "showTitleBar": false,
       "controls": [
         {
           "id": "1n2tn755n4ww",
@@ -712,7 +712,7 @@
       "customCss": "",
       "code": "async function lbl1_Click(sender, e) {\n  \n}\n\nfunction txt2_TextChanged(sender, e) {\n  \n}\n\nasync function pnl1_Click(sender, e) {\n  \n}\n",
       "phpCode": "",
-      "updatedAt": "2026-12-20T14:43:03.430Z"
+      "updatedAt": "2026-12-20T14:47:08.329Z"
     }
   ],
   "images": [],
