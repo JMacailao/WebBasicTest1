@@ -1,14 +1,14 @@
 /* Index.css - made by WebBasic */
 /* ===== GENERATED: rewritten by WebBasic on every save. Positions and styles from the designer. ===== */
-#Index{width:552px;}
-#Index .wb-client{height:400px;}
-#Index #pnl1{left:144px;top:88px;width:288px;height:192px;z-index:1;background-color:#b1c624;border-radius:15px}
-#Index #lbl1{left:88px;top:8px;width:400px;height:40px;z-index:2;font-size:13pt;justify-content:center}
-#Index #UserName{left:168px;top:104px;width:100px;height:20px;z-index:3}
-#Index #txt1{left:168px;top:128px;width:232px;height:24px;z-index:4;border-radius:15px}
-#Index #Password{left:168px;top:160px;width:100px;height:20px;z-index:5}
-#Index #txt2{left:168px;top:184px;width:232px;height:24px;z-index:6;background-color:#ffffff;border-radius:15px}
-#Index #Login{left:176px;top:216px;width:80px;height:28px;z-index:7;border-radius:15px}
+#Index{width:1280px;font-size:10pt;}
+#Index .wb-client{height:1920px;}
+#Index #pnl1{left:528px;top:168px;width:288px;height:192px;z-index:1;background-color:#b1c624;border-radius:15px}
+#Index #lbl1{left:472px;top:88px;width:400px;height:40px;z-index:2;font-size:13pt;justify-content:center}
+#Index #UserName{left:552px;top:184px;width:100px;height:20px;z-index:3}
+#Index #txt1{left:552px;top:208px;width:232px;height:24px;z-index:4;border-radius:15px}
+#Index #Password{left:552px;top:240px;width:100px;height:20px;z-index:5}
+#Index #txt2{left:552px;top:264px;width:232px;height:24px;z-index:6;background-color:#ffffff;border-radius:15px}
+#Index #Login{left:560px;top:296px;width:80px;height:28px;z-index:7;border-radius:15px}
 
 /* Phone: controls stack top to bottom, left to right */
 @media (max-width:600px){
