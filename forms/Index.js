@@ -24,10 +24,15 @@
   
   }
 
+  async function Login_Click(sender, e) {
+    alert("Something went wrong!");
+  }
+
 
   /* ===== EVENT WIRING (generated) ===== */
   WB.wire(pnl1, 'Click', typeof pnl1_Click === 'function' ? pnl1_Click : null, 'click');
   WB.wire(lbl1, 'Click', typeof lbl1_Click === 'function' ? lbl1_Click : null, 'click');
   WB.wire(txt2, 'TextChanged', typeof txt2_TextChanged === 'function' ? txt2_TextChanged : null, 'input');
+  WB.wire(Login, 'Click', typeof Login_Click === 'function' ? Login_Click : null, 'click');
 
 })();

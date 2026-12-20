@@ -1,5 +1,5 @@
 /* sw.js - made by WebBasic. Lets the forms open offline. */
-const CACHE = 'wb-16qhv3z';
+const CACHE = 'wb-1oqpavb';
 const FILES = [
   "./",
   "index.html",

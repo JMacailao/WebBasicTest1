@@ -704,15 +704,17 @@
             "text": "Login",
             "action": "none"
           },
-          "events": {}
+          "events": {
+            "Click": "Login_Click"
+          }
         }
       ],
       "events": {},
       "customHtml": "",
       "customCss": "",
-      "code": "async function lbl1_Click(sender, e) {\n  \n}\n\nfunction txt2_TextChanged(sender, e) {\n  \n}\n\nasync function pnl1_Click(sender, e) {\n  \n}\n",
+      "code": "async function lbl1_Click(sender, e) {\n  \n}\n\nfunction txt2_TextChanged(sender, e) {\n  \n}\n\nasync function pnl1_Click(sender, e) {\n  \n}\n\nasync function Login_Click(sender, e) {\n  alert(\"Something went wrong!\");\n}\n",
       "phpCode": "",
-      "updatedAt": "2026-12-20T14:48:53.996Z"
+      "updatedAt": "2026-12-20T14:49:56.764Z"
     }
   ],
   "images": [],
