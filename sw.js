@@ -1,5 +1,5 @@
 /* sw.js - made by WebBasic. Lets the forms open offline. */
-const CACHE = 'wb-1whvd5j';
+const CACHE = 'wb-rqomo6';
 const FILES = [
   "./",
   "index.html",
@@ -9,6 +9,9 @@ const FILES = [
   "forms/CustomerEntry.html",
   "forms/CustomerEntry.css",
   "forms/CustomerEntry.js",
+  "forms/Index.html",
+  "forms/Index.css",
+  "forms/Index.js",
   "manifest.webmanifest"
 ];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));

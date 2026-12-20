@@ -1,0 +1,25 @@
+/* Index.css - made by WebBasic */
+/* ===== GENERATED: rewritten by WebBasic on every save. Positions and styles from the designer. ===== */
+#Index{width:552px;}
+#Index .wb-client{height:400px;}
+#Index #pnl1{left:144px;top:88px;width:288px;height:192px;z-index:1;background-color:#e8eccb}
+#Index #lbl1{left:88px;top:8px;width:400px;height:40px;z-index:2;font-size:13pt;justify-content:center}
+#Index #UserName{left:168px;top:104px;width:100px;height:20px;z-index:3}
+#Index #txt1{left:168px;top:128px;width:160px;height:24px;z-index:4}
+#Index #Password{left:168px;top:160px;width:100px;height:20px;z-index:5}
+#Index #txt2{left:168px;top:184px;width:160px;height:24px;z-index:6;background-color:#2a1414}
+#Index #Login{left:248px;top:216px;width:80px;height:28px;z-index:7}
+
+/* Phone: controls stack top to bottom, left to right */
+@media (max-width:600px){
+  #Index #lbl1{order:1}
+  #Index #pnl1{order:2}
+  #Index #UserName{order:3}
+  #Index #txt1{order:4}
+  #Index #Password{order:5}
+  #Index #txt2{order:6}
+  #Index #Login{order:7}
+}
+
+/* ===== YOUR CSS: kept exactly as you write it ===== */
+
