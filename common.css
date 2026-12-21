@@ -247,7 +247,6 @@ dialog.wb-tag::backdrop{background:rgba(0,0,0,.35)}
 .wb-site-start{padding-top:24px}
 /* No scrolling unless Settings > Let pages scroll is on. Phones still scroll: their controls stack top to bottom. */
 @media (min-width:601px){.wb-noscroll{height:100vh;overflow:hidden}}
-.wb-site-foot{border-top:1px solid var(--s-line);padding:20px 24px;text-align:center;color:var(--s-mute);font-size:14px}
 .wb-site-hero{max-width:1248px;width:100%;box-sizing:border-box;margin:0 auto;padding:72px 24px 40px}
 .wb-site-hero-title{font-weight:700;margin:0 0 12px;font-size:clamp(32px,5vw,52px);line-height:1.1;letter-spacing:-.02em}
 .wb-site-hero-text{margin:0 0 28px;font-size:19px;color:var(--s-mute);max-width:620px}
@@ -261,4 +260,4 @@ dialog.wb-tag::backdrop{background:rgba(0,0,0,.35)}
 .wb-theme-dark.wb-site{--s-bg:#181818;--s-soft:#262626;--s-fg:#f0f0f0;--s-mute:#a8a8a8;--s-line:#333;--s-acc:#4ca0e0}
 .wb-theme-win11.wb-site{--s-soft:#f3f6f9;--s-acc:#005fb8}
 @media (max-width:600px){.wb-site-bar{padding:0 16px;gap:12px}.wb-site-main,.wb-site.wb-fill .wb-site-main{padding:20px 16px 32px}.wb-site-hero{padding:40px 16px 28px}.wb-site-cards{padding:0 16px 40px}}
-@media print{.wb-site-head,.wb-site-foot{display:none!important}}
+@media print{.wb-site-head{display:none!important}}

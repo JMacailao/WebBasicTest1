@@ -6,11 +6,19 @@
 <title>WebBasicTest1</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0067c0">
-<meta http-equiv="refresh" content="0; url=forms/Index.html">
-<script>location.replace("forms/Index.html");</script>
+<link rel="stylesheet" href="common.css">
 </head>
-<body>
-<div><a href="forms/Index.html">Index</a></div>
+<body class="wb-page wb-site wb-home wb-noscroll">
+<div class="wb-site-head"><div class="wb-site-bar"><a class="wb-site-brand" href="index.html">WebBasicTest1</a><div class="wb-site-nav" role="navigation" aria-label="Pages"></div></div></div>
+<div class="wb-site-main">
+<div class="wb-site-hero">
+  <div class="wb-site-hero-title">WebBasicTest1</div>
+  <div class="wb-site-hero-text">Welcome! Pick a page below to get started.</div>
+</div>
+<div class="wb-site-cards">
+
+</div>
+</div>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
