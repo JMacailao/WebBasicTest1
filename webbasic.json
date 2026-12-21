@@ -6,6 +6,7 @@
   "pwa": true,
   "siteLook": true,
   "startPage": "44ifdeytm8vi",
+  "pageScroll": false,
   "db": {
     "provider": "none",
     "supabaseUrl": "",
@@ -280,7 +281,7 @@
             "enabled": true,
             "visible": true,
             "opacity": 100,
-            "radius": 0,
+            "radius": 15,
             "tabIndex": 0,
             "tooltip": "",
             "cssClass": "",
@@ -299,9 +300,9 @@
           "id": "bapc4ckt5f0k",
           "type": "Tag_a",
           "name": "a1",
-          "x": 598,
+          "x": 602,
           "y": 312,
-          "w": 76,
+          "w": 78,
           "h": 20,
           "z": 8,
           "props": {
@@ -335,7 +336,7 @@
       "customCss": "",
       "code": "async function lbl1_Click(sender, e) {\n  \n}\n\nfunction txt2_TextChanged(sender, e) {\n  \n}\n\nasync function pnl1_Click(sender, e) {\n  \n}\n\nasync function Login_Click(sender, e) {\n  alert(\"Something went wrong!\");\n}\n\nasync function div1_Click(sender, e) {\n  \n}\n",
       "phpCode": "",
-      "updatedAt": "2026-12-21T07:23:00.146Z",
+      "updatedAt": "2026-12-21T07:26:33.764Z",
       "layoutVersion": 2
     }
   ],
