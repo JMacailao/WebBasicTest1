@@ -4,6 +4,7 @@
   "formsFolder": "forms/",
   "exportMode": "js",
   "pwa": true,
+  "siteLook": true,
   "db": {
     "provider": "none",
     "supabaseUrl": "",
@@ -35,6 +36,9 @@
       "opacity": 100,
       "radius": 0,
       "showTitleBar": true,
+      "fillWindow": false,
+      "requireSignIn": false,
+      "roles": "",
       "controls": [
         {
           "id": "66t1wa17link",
@@ -60,9 +64,12 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "",
+            "dock": "None",
+            "anchor": "Top, Left",
             "text": "Options"
           },
-          "events": {}
+          "events": {},
+          "parent": null
         },
         {
           "id": "6a528zg1link",
@@ -88,10 +95,13 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "",
+            "dock": "None",
+            "anchor": "Top, Left",
             "text": "Customer name:",
             "textAlign": "left"
           },
-          "events": {}
+          "events": {},
+          "parent": null
         },
         {
           "id": "1x3hcequlink",
@@ -117,14 +127,23 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "customers.name",
+            "dock": "None",
+            "anchor": "Top, Left",
             "text": "",
             "placeholder": "Full name",
             "password": false,
             "multiline": false,
             "readOnly": false,
-            "maxLength": 0
+            "maxLength": 0,
+            "required": false,
+            "validate": "none",
+            "pattern": "",
+            "minValue": "",
+            "maxValue": "",
+            "errorText": ""
           },
-          "events": {}
+          "events": {},
+          "parent": null
         },
         {
           "id": "j7l48mvslink",
@@ -150,10 +169,13 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "",
+            "dock": "None",
+            "anchor": "Top, Left",
             "text": "Email:",
             "textAlign": "left"
           },
-          "events": {}
+          "events": {},
+          "parent": null
         },
         {
           "id": "ydymq5rnlink",
@@ -179,14 +201,23 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "customers.email",
+            "dock": "None",
+            "anchor": "Top, Left",
             "text": "",
             "placeholder": "",
             "password": false,
             "multiline": false,
             "readOnly": false,
-            "maxLength": 0
+            "maxLength": 0,
+            "required": false,
+            "validate": "none",
+            "pattern": "",
+            "minValue": "",
+            "maxValue": "",
+            "errorText": ""
           },
-          "events": {}
+          "events": {},
+          "parent": null
         },
         {
           "id": "28s4ft12link",
@@ -212,10 +243,13 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "",
+            "dock": "None",
+            "anchor": "Top, Left",
             "text": "Customer type:",
             "textAlign": "left"
           },
-          "events": {}
+          "events": {},
+          "parent": null
         },
         {
           "id": "alp29lg2link",
@@ -241,14 +275,21 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "customers.type",
+            "dock": "None",
+            "anchor": "Top, Left",
             "items": [
               "Retail",
               "Wholesale",
               "Online"
             ],
-            "selectedIndex": 0
+            "selectedIndex": 0,
+            "listSource": "",
+            "valueMember": "",
+            "required": false,
+            "errorText": ""
           },
-          "events": {}
+          "events": {},
+          "parent": null
         },
         {
           "id": "0yi0vfxplink",
@@ -274,10 +315,15 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "customers.newsletter",
+            "dock": "None",
+            "anchor": "Top, Left",
             "text": "Send newsletter",
-            "checked": false
+            "checked": false,
+            "required": false,
+            "errorText": ""
           },
-          "events": {}
+          "events": {},
+          "parent": "66t1wa17link"
         },
         {
           "id": "4tj0crzslink",
@@ -303,10 +349,15 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "customers.vip",
+            "dock": "None",
+            "anchor": "Top, Left",
             "text": "VIP customer",
-            "checked": false
+            "checked": false,
+            "required": false,
+            "errorText": ""
           },
-          "events": {}
+          "events": {},
+          "parent": "66t1wa17link"
         },
         {
           "id": "wsjjiowrlink",
@@ -332,11 +383,14 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "",
+            "dock": "None",
+            "anchor": "Top, Left",
             "image": "",
             "sizeMode": "zoom",
             "alt": "Customer photo"
           },
-          "events": {}
+          "events": {},
+          "parent": null
         },
         {
           "id": "9lee3mlblink",
@@ -362,17 +416,23 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "customers",
+            "dock": "None",
+            "anchor": "Top, Left",
             "columns": [
               "id",
               "name",
               "email",
               "type"
             ],
-            "autoLoad": true
+            "autoLoad": true,
+            "exportButtons": false,
+            "masterControl": "",
+            "detailKey": ""
           },
           "events": {
             "CellClick": "dgvCustomers_CellClick"
-          }
+          },
+          "parent": null
         },
         {
           "id": "1s1rvcu2link",
@@ -398,12 +458,16 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "",
+            "dock": "None",
+            "anchor": "Top, Left",
             "text": "New",
-            "action": "none"
+            "action": "none",
+            "report": ""
           },
           "events": {
             "Click": "btnNew_Click"
-          }
+          },
+          "parent": null
         },
         {
           "id": "nfsjvy07link",
@@ -429,12 +493,16 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "",
+            "dock": "None",
+            "anchor": "Top, Left",
             "text": "Save",
-            "action": "none"
+            "action": "none",
+            "report": ""
           },
           "events": {
             "Click": "btnSave_Click"
-          }
+          },
+          "parent": null
         },
         {
           "id": "cfnppc0tlink",
@@ -460,12 +528,16 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "",
+            "dock": "None",
+            "anchor": "Top, Left",
             "text": "Delete",
-            "action": "none"
+            "action": "none",
+            "report": ""
           },
           "events": {
             "Click": "btnDelete_Click"
-          }
+          },
+          "parent": null
         }
       ],
       "events": {
@@ -474,7 +546,8 @@
       "customHtml": "",
       "customCss": "",
       "code": "async function Form_Load(sender, e) {\n  txtName.focus();\n}\n\nasync function btnSave_Click(sender, e) {\n  if (txtName.text.trim() === '') {\n    await MessageBox.show('Please type the customer name.', 'Missing info');\n    return;\n  }\n  await Form.save('customers');\n  dgvCustomers.dataSource = await data.list('customers');\n  MessageBox.show('Customer saved.', 'Save');\n}\n\nfunction btnNew_Click(sender, e) {\n  Form.clear('customers');\n  txtName.focus();\n}\n\nasync function btnDelete_Click(sender, e) {\n  if (!(await MessageBox.confirm('Delete this customer?', 'Delete'))) return;\n  await Form.remove('customers');\n  dgvCustomers.dataSource = await data.list('customers');\n}\n\nfunction dgvCustomers_CellClick(sender, e) {\n  Form.setRecord(e.row, 'customers');\n}",
-      "phpCode": ""
+      "phpCode": "",
+      "layoutVersion": 2
     },
     {
       "id": "44ifdeytm8vi",
@@ -488,13 +561,16 @@
       "opacity": 100,
       "radius": 0,
       "showTitleBar": false,
+      "fillWindow": false,
+      "requireSignIn": false,
+      "roles": "",
       "controls": [
         {
           "id": "1n2tn755n4ww",
           "type": "Label",
           "name": "lbl1",
-          "x": 480,
-          "y": 400,
+          "x": 432,
+          "y": 216,
           "w": 400,
           "h": 40,
           "z": 0,
@@ -513,19 +589,22 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "",
+            "dock": "None",
+            "anchor": "Top, Left",
             "text": "Welcome to WebBasic",
             "textAlign": "center"
           },
           "events": {
             "Click": "lbl1_Click"
-          }
+          },
+          "parent": null
         },
         {
           "id": "cwvj8c37psy2",
           "type": "Panel",
           "name": "pnl1",
-          "x": 536,
-          "y": 480,
+          "x": 488,
+          "y": 296,
           "w": 288,
           "h": 192,
           "z": -1,
@@ -544,18 +623,21 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "",
+            "dock": "None",
+            "anchor": "Top, Left",
             "borderStyle": "fixedSingle"
           },
           "events": {
             "Click": "pnl1_Click"
-          }
+          },
+          "parent": null
         },
         {
           "id": "vkapye7zqe6j",
           "type": "Label",
           "name": "UserName",
-          "x": 560,
-          "y": 496,
+          "x": 512,
+          "y": 312,
           "w": 100,
           "h": 20,
           "z": 1,
@@ -574,17 +656,20 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "",
+            "dock": "None",
+            "anchor": "Top, Left",
             "text": "UserName",
             "textAlign": "left"
           },
-          "events": {}
+          "events": {},
+          "parent": "cwvj8c37psy2"
         },
         {
           "id": "q216e4i9qgom",
           "type": "TextBox",
           "name": "txt1",
-          "x": 560,
-          "y": 520,
+          "x": 512,
+          "y": 336,
           "w": 232,
           "h": 24,
           "z": 2,
@@ -603,21 +688,30 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "",
+            "dock": "None",
+            "anchor": "Top, Left",
             "text": "username",
             "placeholder": "",
             "password": false,
             "multiline": false,
             "readOnly": false,
-            "maxLength": 0
+            "maxLength": 0,
+            "required": false,
+            "validate": "none",
+            "pattern": "",
+            "minValue": "",
+            "maxValue": "",
+            "errorText": ""
           },
-          "events": {}
+          "events": {},
+          "parent": "cwvj8c37psy2"
         },
         {
           "id": "sxwzwt05qkus",
           "type": "Label",
           "name": "Password",
-          "x": 560,
-          "y": 552,
+          "x": 512,
+          "y": 368,
           "w": 100,
           "h": 20,
           "z": 3,
@@ -636,17 +730,20 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "",
+            "dock": "None",
+            "anchor": "Top, Left",
             "text": "Password",
             "textAlign": "left"
           },
-          "events": {}
+          "events": {},
+          "parent": "cwvj8c37psy2"
         },
         {
           "id": "cyp3dd0nqolh",
           "type": "TextBox",
           "name": "txt2",
-          "x": 560,
-          "y": 576,
+          "x": 512,
+          "y": 392,
           "w": 232,
           "h": 24,
           "z": 4,
@@ -665,24 +762,33 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "",
+            "dock": "None",
+            "anchor": "Top, Left",
             "text": "",
             "placeholder": "",
             "password": false,
             "multiline": false,
             "readOnly": false,
-            "maxLength": 0
+            "maxLength": 0,
+            "required": false,
+            "validate": "none",
+            "pattern": "",
+            "minValue": "",
+            "maxValue": "",
+            "errorText": ""
           },
           "events": {
             "TextChanged": "txt2_TextChanged"
           },
-          "locked": false
+          "locked": false,
+          "parent": "cwvj8c37psy2"
         },
         {
           "id": "8sifnadcqu1g",
           "type": "Button",
           "name": "Login",
-          "x": 568,
-          "y": 608,
+          "x": 664,
+          "y": 424,
           "w": 80,
           "h": 28,
           "z": 5,
@@ -701,12 +807,16 @@
             "tooltip": "",
             "cssClass": "",
             "dataField": "",
+            "dock": "None",
+            "anchor": "Top, Left",
             "text": "Login",
-            "action": "none"
+            "action": "none",
+            "report": ""
           },
           "events": {
             "Click": "Login_Click"
-          }
+          },
+          "parent": "cwvj8c37psy2"
         }
       ],
       "events": {},
@@ -714,11 +824,23 @@
       "customCss": "",
       "code": "async function lbl1_Click(sender, e) {\n  \n}\n\nfunction txt2_TextChanged(sender, e) {\n  \n}\n\nasync function pnl1_Click(sender, e) {\n  \n}\n\nasync function Login_Click(sender, e) {\n  alert(\"Something went wrong!\");\n}\n",
       "phpCode": "",
-      "updatedAt": "2026-12-20T14:49:56.764Z"
+      "updatedAt": "2026-12-20T14:49:56.764Z",
+      "layoutVersion": 2
     }
   ],
   "images": [],
   "commonCss": "",
   "commonJs": "",
-  "createdAt": "2026-12-20T14:18:29.932Z"
+  "createdAt": "2026-12-20T14:18:29.932Z",
+  "repoFolder": "",
+  "auth": {
+    "loginForm": "LoginForm",
+    "allowSignUp": false,
+    "protectApi": true
+  },
+  "theme": "classic",
+  "currency": "",
+  "extraTables": {},
+  "reports": [],
+  "keepRepoFiles": []
 }

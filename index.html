@@ -6,25 +6,22 @@
 <title>WebBasicTest1</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0067c0">
-<style>
-body{margin:0;font:16px/1.5 "Segoe UI",system-ui,sans-serif;background:#f3f3f3;color:#1b1b1b}
-main{max-width:720px;margin:0 auto;padding:40px 20px}
-h1{font-size:32px;margin:0 0 8px}
-ul{list-style:none;padding:0;display:grid;gap:10px}
-a{display:block;padding:14px 16px;background:#fff;border:1px solid #e0e0e0;border-radius:8px;color:#0067c0;text-decoration:none;font-weight:600}
-a:hover{border-color:#0067c0}
-p{color:#5f5f5f}
-</style>
+<link rel="stylesheet" href="common.css">
 </head>
-<body>
-<main>
-  <h1>WebBasicTest1</h1>
-  <p>Forms made with WebBasic.</p>
-  <ul>
-    <li><a href="forms/CustomerEntry.html">Customer entry</a></li>
-    <li><a href="forms/Index.html">Index</a></li>
-  </ul>
-</main>
+<body class="wb-page wb-site wb-home">
+<div class="wb-site-head"><div class="wb-site-bar"><a class="wb-site-brand" href="index.html">WebBasicTest1</a><div class="wb-site-nav" role="navigation" aria-label="Pages"><a href="forms/CustomerEntry.html">Customer entry</a><a href="forms/Index.html">Index</a></div></div></div>
+<div class="wb-site-main">
+<div class="wb-site-hero">
+  <div class="wb-site-hero-title">WebBasicTest1</div>
+  <div class="wb-site-hero-text">Welcome! Pick a page below to get started.</div>
+  <a class="wb-site-cta" href="forms/CustomerEntry.html">Customer entry &rarr;</a>
+</div>
+<div class="wb-site-cards">
+    <a class="wb-site-card" href="forms/CustomerEntry.html"><b>Customer entry</b><i aria-hidden="true">Open &rarr;</i></a>
+    <a class="wb-site-card" href="forms/Index.html"><b>Index</b><i aria-hidden="true">Open &rarr;</i></a>
+</div>
+</div>
+<div class="wb-site-foot">&copy; 2026 WebBasicTest1</div>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>

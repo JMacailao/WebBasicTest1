@@ -1,4 +1,126 @@
-/* common.js - made by WebBasic. The WebBasic runtime: controls, MessageBox, data helpers. */
+/* common.js - made by WebBasic. The WebBasic runtime: controls, MessageBox, data, sign-in, reports. */
+window.WBChartSvg = function chartSvg(w, h, type, labels, values, title) {
+    var E = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var C = ['#0067c0', '#e8a33d', '#0f7b0f', '#c42b1c', '#5b3fa8', '#038387', '#ca5010', '#8764b8'];
+    labels = labels || []; values = (values || []).map(function (v) { return Number(v) || 0; });
+    var n = Math.max(labels.length, values.length);
+    var top = title ? 26 : 10, left = 36, bottom = 24, right = 10;
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" style="display:block">';
+    s += '<rect width="' + w + '" height="' + h + '" fill="#fff"/>';
+    if (title) s += '<text x="' + (w / 2) + '" y="17" text-anchor="middle" font-size="12" font-weight="600" fill="#1b1b1b">' + E(title) + '</text>';
+    if (!n) return s + '<text x="' + (w / 2) + '" y="' + (h / 2) + '" text-anchor="middle" font-size="11" fill="#777">No data</text></svg>';
+    if (type === 'pie' || type === 'doughnut') {
+      var tot = values.reduce(function (a, b) { return a + Math.max(0, b); }, 0) || 1, cx = w / 2 - 40, cy = (h + top) / 2, r = Math.max(10, Math.min(w - 120, h - top - 10) / 2), a0 = -Math.PI / 2;
+      values.forEach(function (v, i) {
+        var a1 = a0 + Math.max(0, v) / tot * Math.PI * 2, big = a1 - a0 > Math.PI ? 1 : 0;
+        if (v > 0) s += '<path d="M' + cx + ' ' + cy + ' L' + (cx + r * Math.cos(a0)) + ' ' + (cy + r * Math.sin(a0)) + ' A' + r + ' ' + r + ' 0 ' + big + ' 1 ' + (cx + r * Math.cos(a1)) + ' ' + (cy + r * Math.sin(a1)) + ' Z" fill="' + C[i % C.length] + '" stroke="#fff"/>';
+        a0 = a1;
+      });
+      if (type === 'doughnut') s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.55) + '" fill="#fff"/>';
+      labels.forEach(function (l, i) { s += '<rect x="' + (cx + r + 16) + '" y="' + (top + 4 + i * 16) + '" width="10" height="10" fill="' + C[i % C.length] + '"/><text x="' + (cx + r + 30) + '" y="' + (top + 13 + i * 16) + '" font-size="11" fill="#1b1b1b">' + E(l) + '</text>'; });
+      return s + '</svg>';
+    }
+    var max = Math.max.apply(null, values.concat([0])) || 1, ph = h - top - bottom, pw = w - left - right, step = pw / n;
+    for (var g = 0; g <= 4; g++) {
+      var gy = top + ph - ph * g / 4;
+      s += '<line x1="' + left + '" x2="' + (w - right) + '" y1="' + gy + '" y2="' + gy + '" stroke="#e5e5e5"/><text x="' + (left - 4) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="10" fill="#5f5f5f">' + Math.round(max * g / 4 * 10) / 10 + '</text>';
+    }
+    if (type === 'line') {
+      var pts = values.map(function (v, i) { return (left + step * i + step / 2) + ',' + (top + ph - ph * Math.max(0, v) / max); });
+      s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + C[0] + '" stroke-width="2"/>';
+      pts.forEach(function (p) { var xy = p.split(','); s += '<circle cx="' + xy[0] + '" cy="' + xy[1] + '" r="3" fill="' + C[0] + '"/>'; });
+    } else {
+      values.forEach(function (v, i) { var bh = ph * Math.max(0, v) / max; s += '<rect x="' + (left + step * i + step * 0.18) + '" y="' + (top + ph - bh) + '" width="' + (step * 0.64) + '" height="' + bh + '" fill="' + C[0] + '" rx="2"/>'; });
+    }
+    labels.forEach(function (l, i) { s += '<text x="' + (left + step * i + step / 2) + '" y="' + (h - 8) + '" text-anchor="middle" font-size="10" fill="#3b3b3b">' + E(l) + '</text>'; });
+    return s + '</svg>';
+  };
+window.WB_REPORTS = {};
+window.WBReportHtml = function WBReportHtml(def, rows, vars, opts) {
+  'use strict';
+  def = def || {}; rows = Array.isArray(rows) ? rows.slice() : []; vars = vars || {}; opts = opts || {};
+  var E = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var cols = (def.columns || []).filter(function (c) { return c && c.field; });
+  if (!cols.length && rows[0]) cols = Object.keys(rows[0]).map(function (k) { return { field: k, label: k }; });
+  var cur = def.currency != null && def.currency !== '' ? def.currency : (opts.currency || '');
+  var num = function (v) { var n = Number(v); return isFinite(n) ? n : 0; };
+  var two = function (n) { return n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var fmt = function (v, f) {
+    if (v == null || v === '') return '';
+    if (f === 'number') return two(num(v));
+    if (f === 'integer') return Math.round(num(v)).toLocaleString();
+    if (f === 'money') return (cur ? cur : '') + two(num(v));
+    if (f === 'date' || f === 'datetime') { var d = new Date(v); if (isNaN(d)) return String(v); return f === 'date' ? d.toLocaleDateString() : d.toLocaleString(); }
+    if (f === 'yesno') return v === true || v === 1 || v === '1' || v === 'true' ? 'Yes' : 'No';
+    return String(v);
+  };
+  var sum = function (list, field) { return list.reduce(function (a, r) { return a + num(r[field]); }, 0); };
+  var colFmt = function (field) { for (var i = 0; i < cols.length; i++) if (cols[i].field === field) return cols[i].format; return 'number'; };
+  var now = new Date();
+  var fill = function (text) {
+    return E(text || '').replace(/\{(\w+)(?::(\w+))?\}/g, function (m, k, f) {
+      if (k === 'date') return E(now.toLocaleDateString());
+      if (k === 'time') return E(now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+      if (k === 'count') return String(rows.length);
+      if (k === 'total' && f) return E(fmt(sum(rows, f), colFmt(f) === 'money' ? 'money' : 'number'));
+      if (Object.prototype.hasOwnProperty.call(vars, k)) return E(f ? fmt(vars[k], f) : vars[k]);
+      return m;
+    });
+  };
+  if (def.sortBy) {
+    var sb = def.sortBy, dir = def.sortDesc ? -1 : 1;
+    rows.sort(function (a, b) {
+      var x = a[sb], y = b[sb];
+      if (isFinite(Number(x)) && isFinite(Number(y)) && x !== '' && y !== '') return (Number(x) - Number(y)) * dir;
+      return String(x == null ? '' : x).localeCompare(String(y == null ? '' : y)) * dir;
+    });
+  }
+  var receipt = def.paper === 'Receipt';
+  var align = function (c) { var a = c.align || (/^(number|integer|money)$/.test(c.format) ? 'right' : 'left'); return a === 'right' ? ' class="r"' : a === 'center' ? ' class="c"' : ''; };
+  var totals = cols.some(function (c) { return c.total; });
+  var totalRow = function (list, label, cls) {
+    return '<tr class="' + cls + '">' + cols.map(function (c, i) {
+      if (c.total) return '<td' + align(c) + '>' + E(fmt(sum(list, c.field), c.format === 'money' ? 'money' : (c.format === 'integer' ? 'integer' : 'number'))) + '</td>';
+      return '<td>' + (i === 0 ? E(label) : '') + '</td>';
+    }).join('') + '</tr>';
+  };
+  var body = '';
+  var rowHtml = function (r) { return '<tr>' + cols.map(function (c) { return '<td' + align(c) + '>' + E(fmt(r[c.field], c.format)) + '</td>'; }).join('') + '</tr>'; };
+  if (def.groupBy) {
+    var groups = {}, order = [];
+    rows.forEach(function (r) { var k = r[def.groupBy] == null || r[def.groupBy] === '' ? '(none)' : String(r[def.groupBy]); if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(r); });
+    order.forEach(function (k) {
+      body += '<tr class="grp"><td colspan="' + cols.length + '">' + E(k) + ' <span class="n">(' + groups[k].length + ')</span></td></tr>';
+      body += groups[k].map(rowHtml).join('');
+      if (totals) body += totalRow(groups[k], 'Subtotal', 'subt');
+    });
+  } else body = rows.map(rowHtml).join('');
+  if (!rows.length) body = '<tr><td colspan="' + cols.length + '" class="empty">No records</td></tr>';
+  var foot = totals && rows.length ? '<tfoot>' + totalRow(rows, 'Total', 'tot') + '</tfoot>' : '';
+  var size = receipt ? '80mm auto' : (def.paper === 'Letter' ? 'letter' : 'A4') + (def.landscape ? ' landscape' : ' portrait');
+  var screenW = receipt ? '80mm' : (def.landscape ? (def.paper === 'Letter' ? '11in' : '297mm') : (def.paper === 'Letter' ? '8.5in' : '210mm'));
+  var css = '@page{size:' + size + ';margin:' + (receipt ? '4mm' : '14mm') + '}' +
+    'body{margin:0;color:#111;font:' + (receipt ? '9pt Consolas,"Courier New",monospace' : '10pt "Segoe UI",Arial,sans-serif') + ';-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+    '.rp-head{' + (receipt ? 'text-align:center;border-bottom:1px dashed #111' : 'display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:2px solid #111') + ';padding-bottom:6px;margin-bottom:8px}' +
+    'h1{font-size:' + (receipt ? '12pt' : '16pt') + ';margin:0}.sub{color:#444;margin-top:2px;white-space:pre-wrap}.meta{font-size:9pt;color:#444;' + (receipt ? '' : 'text-align:right;white-space:nowrap') + '}' +
+    'table{width:100%;border-collapse:collapse}thead{display:table-header-group}tr{page-break-inside:avoid}' +
+    'th{text-align:left;border-bottom:1px ' + (receipt ? 'dashed' : 'solid') + ' #111;padding:' + (receipt ? '2px 2px' : '4px 6px') + ';font-weight:600}' +
+    'td{padding:' + (receipt ? '2px 2px' : '3px 6px') + ';' + (receipt ? '' : 'border-bottom:1px solid #ddd') + ';vertical-align:top}' +
+    'th.r,td.r{text-align:right}th.c,td.c{text-align:center}' +
+    'tr.grp td{font-weight:600;background:#f0f0f0;border-bottom:1px solid #bbb}tr.grp .n{font-weight:400;color:#555}' +
+    'tr.subt td{font-style:italic;border-top:1px solid #999;border-bottom:1px solid #999}' +
+    'tr.tot td{font-weight:700;border-top:' + (receipt ? '1px dashed' : '2px solid') + ' #111;border-bottom:0;font-size:' + (receipt ? '10pt' : '10.5pt') + '}' +
+    'td.empty{text-align:center;color:#666;padding:16px}' +
+    '.foot{margin-top:12px;color:#333;font-size:9pt;white-space:pre-wrap;' + (receipt ? 'text-align:center;border-top:1px dashed #111;padding-top:6px' : '') + '}' +
+    '@media screen{html{background:#e9e9e9}.rp{background:#fff;box-sizing:border-box;width:' + screenW + ';max-width:100%;margin:16px auto;padding:' + (receipt ? '4mm' : '14mm') + ';box-shadow:0 2px 10px rgba(0,0,0,.15);min-height:' + (receipt ? '0' : '60vh') + '}}';
+  var showDate = def.showDate !== false;
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + fill(def.title || def.name || 'Report') + '</title><style>' + css + '</style></head><body><div class="rp">' +
+    '<div class="rp-head"><div><h1>' + fill(def.title || def.name || 'Report') + '</h1>' + (def.subtitle ? '<div class="sub">' + fill(def.subtitle) + '</div>' : '') + '</div>' +
+    (showDate ? '<div class="meta">' + E(now.toLocaleDateString()) + ' ' + E(now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })) + (receipt ? '' : '<br>' + rows.length + ' record' + (rows.length === 1 ? '' : 's')) + '</div>' : '') + '</div>' +
+    '<table><thead><tr>' + cols.map(function (c) { return '<th' + align(c) + '>' + E(c.label || c.field) + '</th>'; }).join('') + '</tr></thead><tbody>' + body + '</tbody>' + foot + '</table>' +
+    (def.footer ? '<div class="foot">' + fill(def.footer) + '</div>' : '') +
+    '</div></body></html>';
+};
 (function WBRuntime() {
   'use strict';
   if (window.WB && window.WB.version) return;
@@ -144,8 +266,75 @@
     get: function (t, id) { return provider.get(t, id); },
     insert: function (t, obj) { return provider.insert(t, obj); },
     update: function (t, id, obj) { return provider.update(t, id, obj); },
-    remove: function (t, id) { return provider.remove(t, id); }
+    remove: function (t, id) { return provider.remove(t, id); },
+    /* rows whose column equals the value (filtered after loading, works with every database) */
+    where: function (t, col, val) { return provider.list(t).then(function (rows) { return (rows || []).filter(function (r) { return r && String(r[col]) === String(val); }); }); }
   };
+
+  /* ---------------- Sign-in ---------------- */
+  var auth = (function () {
+    var user = null, loaded = false;
+    var p = CFG.provider;
+    function done(u) { user = u; loaded = true; if (window.WB_PREVIEW && window.parent !== window) window.parent.postMessage({ wb: 'auth', user: u }, '*'); return u; }
+    function sb() { return data.client; }
+    function phpCall(action, body) {
+      return fetch((CFG.apiBase || '../api') + '/auth.php?action=' + action, { method: body ? 'POST' : 'GET', credentials: 'same-origin', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined })
+        .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'The server did not answer (is PHP running?)' }; }); })
+        .then(function (j) { if (!j.ok) throw new Error(j.error || 'Sign-in failed'); return j.user || null; });
+    }
+    function fbAuth() { void data.client; return window.firebase.auth(); }
+    function fbRole(u) {
+      return data.client.collection('users').doc(u.uid).get().then(function (d) { return d.exists && d.data().role ? d.data().role : 'user'; }).catch(function () { return 'user'; });
+    }
+    var A = {
+      get user() { return user; },
+      get role() { return user ? user.role : null; },
+      current: function () {
+        if (loaded) return Promise.resolve(user);
+        if (p === 'supabase') return sb().auth.getUser().then(function (r) { var u = r.data && r.data.user; return done(u ? { id: u.id, email: u.email, role: (u.app_metadata && u.app_metadata.role) || (u.user_metadata && u.user_metadata.role) || 'user' } : null); }).catch(function () { return done(null); });
+        if (p === 'firebase') return new Promise(function (res) { var off = fbAuth().onAuthStateChanged(function (u) { off(); if (!u) return res(done(null)); fbRole(u).then(function (r) { res(done({ id: u.uid, email: u.email, role: r })); }); }); });
+        if (p === 'php') return phpCall('me').then(done).catch(function () { return done(null); });
+        if (window.WB_PREVIEW) return Promise.resolve(done(window.WB_PREVIEW_USER || null));
+        try { return Promise.resolve(done(JSON.parse(sessionStorage.getItem('wb-user') || 'null'))); } catch (e) { return Promise.resolve(done(null)); }
+      },
+      signIn: function (email, password) {
+        email = String(email || '').trim();
+        if (!email || !password) return Promise.reject(new Error('Type your email and password.'));
+        if (p === 'supabase') return sb().auth.signInWithPassword({ email: email, password: password }).then(function (r) { if (r.error) throw new Error(r.error.message); loaded = false; return A.current(); });
+        if (p === 'firebase') return fbAuth().signInWithEmailAndPassword(email, password).then(function (c) { return fbRole(c.user).then(function (r) { return done({ id: c.user.uid, email: c.user.email, role: r }); }); });
+        if (p === 'php') return phpCall('login', { email: email, password: password }).then(done);
+        var u = { id: 1, email: email, role: 'admin' };
+        try { sessionStorage.setItem('wb-user', JSON.stringify(u)); } catch (e) { /* storage off */ }
+        return Promise.resolve(done(u));
+      },
+      signUp: function (email, password) {
+        if (p === 'supabase') return sb().auth.signUp({ email: email, password: password }).then(function (r) { if (r.error) throw new Error(r.error.message); loaded = false; return A.current(); });
+        if (p === 'firebase') return fbAuth().createUserWithEmailAndPassword(email, password).then(function (c) { return done({ id: c.user.uid, email: c.user.email, role: 'user' }); });
+        if (p === 'php') return phpCall('register', { email: email, password: password }).then(done);
+        return A.signIn(email, password);
+      },
+      signOut: function () {
+        var after = function () { done(null); try { sessionStorage.removeItem('wb-user'); } catch (e) { /* ignore */ } };
+        if (p === 'supabase') return sb().auth.signOut().then(after);
+        if (p === 'firebase') return fbAuth().signOut().then(after);
+        if (p === 'php') return phpCall('logout').catch(function () {}).then(after);
+        after();
+        return Promise.resolve();
+      },
+      /* For forms that need sign-in: false (and go to the login form) when not allowed */
+      require: function (roles) {
+        return A.current().then(function (u) {
+          var here = (document.querySelector('.wb-form') || {}).id || '';
+          if (!u) { openForm(CFG.loginForm || 'LoginForm', { next: here }); return false; }
+          if (roles && roles.length && roles.indexOf(u.role) < 0) {
+            return msgBox('You do not have access to this form.', 'Not allowed').then(function () { return false; });
+          }
+          return true;
+        });
+      }
+    };
+    return A;
+  })();
 
   var api = {
     get: function (path) { return fetch((CFG.apiBase || '../api') + '/' + path).then(function (r) { return r.json(); }); },
@@ -156,6 +345,7 @@
 
   /* ---------------- Controls ---------------- */
   function typeOf(el) {
+    if (el.hasAttribute && el.hasAttribute('data-wbtag')) return 'Tag_' + el.getAttribute('data-wbtag');
     var c = el.classList;
     if (c.contains('wb-btn')) return 'Button';
     if (c.contains('wb-lbl')) return 'Label';
@@ -173,6 +363,11 @@
     if (c.contains('wb-grp')) return 'GroupBox';
     if (c.contains('wb-pnl')) return 'Panel';
     if (c.contains('wb-grid')) return 'DataGridView';
+    if (c.contains('wb-tabs')) return 'TabControl';
+    if (c.contains('wb-menu')) return 'MenuStrip';
+    if (c.contains('wb-status')) return 'StatusStrip';
+    if (c.contains('wb-rtb')) return 'RichTextBox';
+    if (c.contains('wb-chart')) return 'Chart';
     return 'Control';
   }
 
@@ -180,33 +375,43 @@
     if (!el) return null;
     if (el.__wb) return el.__wb;
     var type = typeOf(el);
-    var inner = el.querySelector('input');
+    var inner = (type === 'CheckBox' || type === 'RadioButton') ? el.querySelector('input') : null;
+    var rtbBody = type === 'RichTextBox' ? el.querySelector('.wb-rtb-body') : null;
+    var chartLabels = [], chartValues = [];
+    try { chartLabels = JSON.parse(el.getAttribute('data-labels') || '[]'); chartValues = JSON.parse(el.getAttribute('data-values') || '[]'); } catch (e) { /* ignore */ }
     var gridRows = [];
     var gridSel = -1;
     var ctl = {
       el: el, type: type, name: el.id,
       get text() {
         if (type === 'TextBox' || type === 'DateTimePicker' || type === 'NumericUpDown') return el.value;
+        if (type === 'RichTextBox') return rtbBody.innerText;
+        if (type === 'StatusStrip') { var sp = el.querySelector('span'); return sp ? sp.textContent : ''; }
+        if (type === 'TabControl') { var t = el.querySelector('.wb-tabhead [aria-selected="true"]'); return t ? t.textContent : ''; }
         if (type === 'ComboBox' || type === 'ListBox') return el.selectedIndex >= 0 ? el.options[el.selectedIndex].text : '';
         if (type === 'CheckBox' || type === 'RadioButton') return el.querySelector('span').textContent;
-        if (type === 'GroupBox') return el.querySelector('legend').textContent;
+        if (type === 'GroupBox') return el.querySelector('.wb-grp-title').textContent;
         return el.textContent;
       },
       set text(v) {
         v = v == null ? '' : String(v);
         if (type === 'TextBox' || type === 'DateTimePicker' || type === 'NumericUpDown') { el.value = v; return; }
+        if (type === 'RichTextBox') { rtbBody.textContent = v; return; }
+        if (type === 'StatusStrip') { ctl.setPanel(0, v); return; }
         if (type === 'ComboBox' || type === 'ListBox') { for (var i = 0; i < el.options.length; i++) if (el.options[i].text === v) { el.selectedIndex = i; return; } return; }
         if (type === 'CheckBox' || type === 'RadioButton') { el.querySelector('span').textContent = v; return; }
-        if (type === 'GroupBox') { el.querySelector('legend').textContent = v; return; }
+        if (type === 'GroupBox') { el.querySelector('.wb-grp-title').textContent = v; el.setAttribute('aria-label', v); return; }
         el.textContent = v;
       },
       get value() {
+        if ((type === 'ComboBox' || type === 'ListBox') && el.hasAttribute('data-value-member')) return ctl.selectedValue;
         if (type === 'NumericUpDown') return el.value === '' ? 0 : Number(el.value);
         if (type === 'CheckBox') return inner.checked;
         if (type === 'ProgressBar') return el.value;
         return ctl.text;
       },
       set value(v) {
+        if ((type === 'ComboBox' || type === 'ListBox') && el.hasAttribute('data-value-member')) { ctl.selectedValue = v; return; }
         if (type === 'CheckBox') { inner.checked = !!v; return; }
         if (type === 'ProgressBar') { el.value = Number(v) || 0; return; }
         ctl.text = v;
@@ -223,9 +428,39 @@
         el.innerHTML = '';
         (arr || []).forEach(function (t) { var o = document.createElement('option'); o.textContent = t; el.appendChild(o); });
       },
-      get selectedIndex() { return el.selectedIndex != null ? el.selectedIndex : gridSel; },
-      set selectedIndex(i) { if (el.options) el.selectedIndex = i; else gridSel = i; },
+      get selectedIndex() {
+        if (type === 'TabControl') return Array.prototype.indexOf.call(el.querySelectorAll('.wb-tabhead button'), el.querySelector('.wb-tabhead [aria-selected="true"]'));
+        return el.selectedIndex != null ? el.selectedIndex : gridSel;
+      },
+      set selectedIndex(i) { if (type === 'TabControl') { selectTab(el, i, true); return; } if (el.options) el.selectedIndex = i; else gridSel = i; },
+      setPanel: function (i, text) { var sp = el.querySelectorAll('span')[i]; if (sp) sp.textContent = text; },
+      setData: function (labels, values) { chartLabels = labels || []; chartValues = values || []; drawChart(); },
+      redraw: function () { drawChart(); },
       get selectedItem() { return ctl.text; },
+      /* the saved value of the picked item: the ValueMember column (for example the id) or the text */
+      get selectedValue() { if (!el.options || el.selectedIndex < 0) return el.getAttribute('data-pending') || ''; return el.options[el.selectedIndex].value; },
+      set selectedValue(v) {
+        if (!el.options) return;
+        v = v == null ? '' : String(v);
+        for (var i = 0; i < el.options.length; i++) if (el.options[i].value === v || (!el.hasAttribute('data-value-member') && el.options[i].text === v)) { el.selectedIndex = i; el.removeAttribute('data-pending'); return; }
+        el.selectedIndex = -1;
+        if (v !== '') el.setAttribute('data-pending', v); else el.removeAttribute('data-pending');
+      },
+      /* ListSource: fill the list from a table */
+      loadItems: function () {
+        var src = el.getAttribute('data-list-source');
+        if (!src || !el.options) return Promise.resolve(ctl.items);
+        var t = src.split('.')[0], col = src.split('.')[1], vm = el.getAttribute('data-value-member') || col;
+        var keep = ctl.selectedValue;
+        return data.list(t).then(function (rows) {
+          rows = (rows || []).filter(function (r) { return r && r[col] != null && r[col] !== ''; });
+          rows.sort(function (a, b) { return String(a[col]).localeCompare(String(b[col])); });
+          el.innerHTML = '';
+          rows.forEach(function (r) { var o = document.createElement('option'); o.textContent = r[col]; o.value = r[vm] == null ? r[col] : r[vm]; el.appendChild(o); });
+          ctl.selectedValue = keep;
+          return ctl.items;
+        });
+      },
       get backColor() { return el.style.backgroundColor; },
       set backColor(v) { el.style.backgroundColor = v; },
       get foreColor() { return el.style.color; },
@@ -244,18 +479,50 @@
         }
         el.src = url;
       },
-      get html() { return el.innerHTML; },
-      set html(v) { el.innerHTML = v; },
+      get html() { return rtbBody ? rtbBody.innerHTML : el.innerHTML; },
+      set html(v) { if (rtbBody) rtbBody.innerHTML = v; else el.innerHTML = v; },
       focus: function () { (inner || el).focus(); },
       on: function (evt, fn) { el.addEventListener(evt, fn); return ctl; },
       /* DataGridView */
       get rows() { return gridRows.slice(); },
       get selectedRow() { return gridRows[gridSel] || null; },
       get dataSource() { return gridRows.slice(); },
-      set dataSource(arr) { gridRows = Array.isArray(arr) ? arr.slice() : []; gridSel = -1; renderGrid(); },
+      set dataSource(arr) {
+        if (type === 'Chart') {
+          var rows = Array.isArray(arr) ? arr : [];
+          var lf = el.getAttribute('data-label-field'), vf = el.getAttribute('data-value-field');
+          var keys = rows[0] ? Object.keys(rows[0]) : [];
+          lf = lf || keys.filter(function (k) { return k !== 'id'; })[0] || keys[0];
+          vf = vf || keys.filter(function (k) { return k !== lf && k !== 'id' && !isNaN(Number(rows[0][k])); })[0];
+          ctl.setData(rows.map(function (r) { return r[lf]; }), rows.map(function (r) { return Number(r[vf]) || 0; }));
+          return;
+        }
+        gridRows = Array.isArray(arr) ? arr.slice() : []; gridSel = -1; renderGrid();
+        el.dispatchEvent(new CustomEvent('wbdata'));
+      },
+      get columns() { return gridCols(); },
+      /* Export and print the rows shown in the grid */
+      toCsv: function () { return toCsv(gridCols(), gridRows); },
+      exportCsv: function (file) { download(fileName(file, ctl.name, 'csv'), new Blob(['\ufeff' + toCsv(gridCols(), gridRows)], { type: 'text/csv;charset=utf-8' })); },
+      exportExcel: function (file) { download(fileName(file, ctl.name, 'xlsx'), xlsxBlob(gridCols(), gridRows, ctl.name)); },
+      print: function (title) { printHtml(title || document.title, '<h1>' + escH(title || document.title) + '</h1>' + tableHtml(gridCols(), gridRows)); },
+      /* Master-detail: load the rows that belong to the master's picked row */
+      loadDetail: function () {
+        var t = el.getAttribute('data-table'), key = el.getAttribute('data-detail-key'), mEl = document.getElementById(el.getAttribute('data-master') || '');
+        if (!t || !key || !mEl) return Promise.resolve([]);
+        var m = wrap(mEl), id = m.type === 'DataGridView' ? (m.selectedRow ? m.selectedRow.id : null) : m.selectedValue;
+        if (id == null || id === '') { ctl.dataSource = []; return Promise.resolve([]); }
+        return data.where(t, key, id).then(function (rows) { ctl.dataSource = rows; return rows; });
+      },
       addRow: function (row) { gridRows.push(row); renderGrid(); },
+      removeRow: function (i) { if (i == null) i = gridSel; if (i < 0 || i >= gridRows.length) return; gridRows.splice(i, 1); gridSel = -1; renderGrid(); },
+      sum: function (col) { return gridRows.reduce(function (a, r) { return a + (Number(Array.isArray(r) ? r[gridCols().indexOf(col)] : r[col]) || 0); }, 0); },
       clearRows: function () { gridRows = []; gridSel = -1; renderGrid(); }
     };
+    function drawChart() {
+      if (type !== 'Chart' || !window.WBChartSvg) return;
+      el.innerHTML = window.WBChartSvg(el.clientWidth || 300, el.clientHeight || 200, el.getAttribute('data-type'), chartLabels, chartValues, el.getAttribute('data-title'));
+    }
     function gridCols() {
       var attr = el.getAttribute('data-columns');
       var cols = attr ? attr.split(',').filter(Boolean) : [];
@@ -283,6 +550,8 @@
     }
     if (type === 'DataGridView') {
       el.addEventListener('click', function (e) {
+        var xb = e.target.closest('.wb-grid-bar button');
+        if (xb) { var x = xb.getAttribute('data-x'); if (x === 'csv') ctl.exportCsv(); else if (x === 'xlsx') ctl.exportExcel(); else ctl.print(); return; }
         var td = e.target.closest('td');
         if (!td) return;
         var tr = td.parentElement;
@@ -295,11 +564,185 @@
         el.dispatchEvent(new CustomEvent('cellclick', { detail: detail }));
       });
     }
+    if (type.indexOf('Tag_') === 0) tagExtras(ctl, el, type.slice(4));
     el.__wb = ctl;
     return ctl;
   }
 
   function escH(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* ---------------- Export, print ---------------- */
+  function cellVal(r, cols, c, i) { var v = Array.isArray(r) ? r[i] : r[c]; return v == null ? '' : (typeof v === 'object' ? JSON.stringify(v) : v); }
+  function toCsv(cols, rows) {
+    var q = function (v) { v = String(v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    return [cols.map(q).join(',')].concat(rows.map(function (r) { return cols.map(function (c, i) { return q(cellVal(r, cols, c, i)); }).join(','); })).join('\r\n');
+  }
+  function fileName(file, base, ext) { file = String(file || base || 'export').replace(/[\\/:*?"<>|]+/g, '-'); return /\.\w+$/.test(file) ? file : file + '.' + ext; }
+  function download(name, blob) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  /* A real .xlsx file (Excel, Google Sheets, LibreOffice) made without any library */
+  var CRC = null;
+  function crc32(b) {
+    if (!CRC) { CRC = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRC[n] = c >>> 0; } }
+    var x = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) x = CRC[(x ^ b[i]) & 255] ^ (x >>> 8); return (x ^ 0xFFFFFFFF) >>> 0;
+  }
+  function zipStore(files) {
+    var enc = new TextEncoder(), parts = [], central = [], off = 0;
+    var u16 = function (v) { return [v & 255, (v >>> 8) & 255]; }, u32 = function (v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; };
+    files.forEach(function (f) {
+      var name = enc.encode(f.name), data = enc.encode(f.text), crc = crc32(data);
+      var head = [].concat(u32(0x04034b50), u16(20), u16(0), u16(0), u16(0), u16(33), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
+      parts.push(new Uint8Array(head), name, data);
+      central.push(new Uint8Array([].concat(u32(0x02014b50), u16(20), u16(20), u16(0), u16(0), u16(0), u16(33), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(off))), name);
+      off += head.length + name.length + data.length;
+    });
+    var csize = central.reduce(function (a, b) { return a + b.length; }, 0);
+    return parts.concat(central, [new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length), u32(csize), u32(off), u16(0)))]);
+  }
+  function xlsxBlob(cols, rows, sheet) {
+    var X = function (v) { return String(v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ''); };
+    var colName = function (i) { var s = ''; i++; while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+    var cell = function (v, r, c, bold) {
+      var ref = colName(c) + r;
+      if (typeof v === 'number' && isFinite(v)) return '<c r="' + ref + '"><v>' + v + '</v></c>';
+      if (typeof v === 'boolean') return '<c r="' + ref + '" t="b"><v>' + (v ? 1 : 0) + '</v></c>';
+      return '<c r="' + ref + '" t="inlineStr"' + (bold ? ' s="1"' : '') + '><is><t xml:space="preserve">' + X(v) + '</t></is></c>';
+    };
+    var xmlRows = ['<row r="1">' + cols.map(function (c, i) { return cell(c, 1, i, true); }).join('') + '</row>'];
+    rows.forEach(function (r, ri) { xmlRows.push('<row r="' + (ri + 2) + '">' + cols.map(function (c, i) { var v = Array.isArray(r) ? r[i] : r[c]; return v == null ? '' : cell(typeof v === 'object' ? JSON.stringify(v) : v, ri + 2, i); }).join('') + '</row>'); });
+    var name = X(String(sheet || 'Sheet1').replace(/[\\\/?*\[\]:]/g, ' ').slice(0, 31) || 'Sheet1');
+    var files = [
+      { name: '[Content_Types].xml', text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>' },
+      { name: '_rels/.rels', text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+      { name: 'xl/workbook.xml', text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="' + name + '" sheetId="1" r:id="rId1"/></sheets></workbook>' },
+      { name: 'xl/_rels/workbook.xml.rels', text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
+      { name: 'xl/styles.xml', text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>' },
+      { name: 'xl/worksheets/sheet1.xml', text: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>' + xmlRows.join('') + '</sheetData></worksheet>' }
+    ];
+    return new Blob(zipStore(files), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
+  function tableHtml(cols, rows) {
+    return '<table><thead><tr>' + cols.map(function (c) { return '<th>' + escH(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr>' + cols.map(function (c, i) { return '<td>' + escH(cellVal(r, cols, c, i)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  }
+  /* Print some HTML on its own page (the browser's print window also offers "Save as PDF") */
+  var PRINT_CSS = 'body{font:10pt "Segoe UI",Arial,sans-serif;color:#000;margin:16px}h1{font-size:15pt;margin:0 0 10px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:4px 6px;text-align:left}th{background:#eee}';
+  function printHtml(title, html, css) {
+    var fr = document.createElement('iframe');
+    fr.setAttribute('aria-hidden', 'true');
+    fr.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
+    document.body.appendChild(fr);
+    var d = fr.contentWindow.document;
+    d.open(); d.write(/^<!DOCTYPE/i.test(html) ? html : '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + escH(title) + '</title><style>' + (css || PRINT_CSS) + '</style></head><body>' + html + '</body></html>'); d.close();
+    setTimeout(function () {
+      try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { report(e); }
+      setTimeout(function () { fr.remove(); }, 60000);
+    }, 250);
+    return fr;
+  }
+
+  /* ---------------- Validation ---------------- */
+  var VMSG = { required: 'This field is required.', pick: 'Please choose one.', check: 'Please tick this box.', email: 'Enter a valid email address.', phone: 'Enter a valid phone number.', number: 'Enter a number.', integer: 'Enter a whole number.', date: 'Enter a valid date.', url: 'Enter a web address that starts with https://', pattern: 'This is not in the right format.' };
+  function isoToday() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function fieldError(el) {
+    var c = wrap(el), t = c.type, custom = el.getAttribute('data-error');
+    var req = el.hasAttribute('data-required'), kind = el.getAttribute('data-validate') || '';
+    var min = el.getAttribute('data-min'), max = el.getAttribute('data-max');
+    var fail = function (m) { return custom || m; };
+    if (t === 'CheckBox') return req && !c.checked ? fail(VMSG.check) : '';
+    if (t === 'ComboBox' || t === 'ListBox') return req && (el.selectedIndex < 0 || c.text === '') ? fail(VMSG.pick) : '';
+    var v = String(t === 'RichTextBox' ? c.text : (el.value == null ? '' : el.value)).trim();
+    if (v === '') return req ? fail(VMSG.required) : '';
+    if (t === 'DateTimePicker') kind = 'date';
+    if (t === 'NumericUpDown') kind = 'number';
+    var numeric = kind === 'number' || kind === 'integer';
+    if (kind === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return fail(VMSG.email);
+    if (kind === 'phone' && !(/^\+?[\d\s().-]+$/.test(v) && v.replace(/\D/g, '').length >= 7 && v.replace(/\D/g, '').length <= 15)) return fail(VMSG.phone);
+    if (kind === 'number' && !(v !== '' && isFinite(Number(v)))) return fail(VMSG.number);
+    if (kind === 'integer' && !/^-?\d+$/.test(v)) return fail(VMSG.integer);
+    if (kind === 'date' && isNaN(Date.parse(v))) return fail(VMSG.date);
+    if (kind === 'url' && !/^https?:\/\/[^\s/.]+\.[^\s]+$/i.test(v)) return fail(VMSG.url);
+    if (kind === 'pattern') { var re = null; try { re = new RegExp(el.getAttribute('data-pattern') || ''); } catch (e) { re = null; } if (re && !re.test(v)) return fail(VMSG.pattern); }
+    if (kind === 'date') {
+      var dmin = min === 'today' ? isoToday() : min, dmax = max === 'today' ? isoToday() : max;
+      if (dmin && v < dmin) return fail('Pick ' + dmin + ' or later.');
+      if (dmax && v > dmax) return fail('Pick ' + dmax + ' or earlier.');
+      return '';
+    }
+    if (numeric) {
+      if (min !== null && min !== '' && Number(v) < Number(min)) return fail('Must be ' + min + ' or more.');
+      if (max !== null && max !== '' && Number(v) > Number(max)) return fail('Must be ' + max + ' or less.');
+      return '';
+    }
+    if (min && v.length < Number(min)) return fail('Type at least ' + min + ' characters.');
+    if (max && v.length > Number(max)) return fail('Type at most ' + max + ' characters.');
+    return '';
+  }
+  function showError(el, msg) {
+    var hint = document.getElementById(el.id + '-err');
+    if (!msg) {
+      el.classList.remove('wb-invalid'); el.removeAttribute('aria-invalid');
+      if (hint) hint.remove();
+      return;
+    }
+    el.classList.add('wb-invalid'); el.setAttribute('aria-invalid', 'true');
+    if (!hint) {
+      hint = document.createElement('div');
+      hint.id = el.id + '-err'; hint.className = 'wb-err'; hint.setAttribute('role', 'alert');
+      el.insertAdjacentElement('afterend', hint);
+      var focusable = el.matches('input,select,textarea') ? el : el.querySelector('input,[contenteditable]');
+      if (focusable) focusable.setAttribute('aria-describedby', hint.id);
+    }
+    hint.textContent = msg;
+    hint.style.left = el.offsetLeft + 'px';
+    hint.style.top = (el.offsetTop + el.offsetHeight + 1) + 'px';
+    hint.style.order = getComputedStyle(el).order;
+  }
+  function validationError() { var e = new Error('Please fix the fields marked in red.'); e.wbValidation = true; return e; }
+  document.addEventListener('input', recheck, true);
+  document.addEventListener('change', recheck, true);
+  function recheck(e) {
+    var el = e.target && e.target.closest ? e.target.closest('.wb-invalid') : null;
+    if (el) showError(el, fieldError(el));
+  }
+
+  /* ---------------- Reports ---------------- */
+  var Report = {
+    get list() { return Object.keys(window.WB_REPORTS || {}); },
+    def: function (name) { var d = (window.WB_REPORTS || {})[name]; if (!d) throw new Error('Report "' + name + '" was not found.'); return d; },
+    /* rows: an array, or { column: value } to pick rows from the report's table, or nothing for all rows */
+    rows: function (name, rows) {
+      var d = Report.def(name);
+      if (Array.isArray(rows)) return Promise.resolve(rows);
+      if (!d.table) return Promise.resolve([]);
+      return data.list(d.table).then(function (all) {
+        if (!rows || typeof rows !== 'object') return all || [];
+        return (all || []).filter(function (r) { return Object.keys(rows).every(function (k) { return String(r[k]) === String(rows[k]); }); });
+      });
+    },
+    html: function (name, rows, vars) { return Report.rows(name, rows).then(function (r) { return window.WBReportHtml(Report.def(name), r, vars || {}, { currency: CFG.currency }); }); },
+    print: function (name, rows, vars) { return Report.html(name, rows, vars).then(function (h) { printHtml(Report.def(name).title || name, h); }); },
+    show: function (name, rows, vars) {
+      return Report.html(name, rows, vars).then(function (h) {
+        var back = document.createElement('div');
+        back.className = 'wb-mb-back wb-report-back';
+        back.innerHTML = '<div class="wb-report-win" role="dialog" aria-modal="true" aria-label="' + escH(Report.def(name).title || name) + '"><div class="wb-report-bar"><b>' + escH(Report.def(name).title || name) + '</b><button type="button" class="wb-btn" data-r="print">Print / Save as PDF</button><button type="button" class="wb-btn" data-r="close">Close</button></div><iframe title="Report"></iframe></div>';
+        document.body.appendChild(back);
+        var fr = back.querySelector('iframe');
+        fr.srcdoc = h;
+        back.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-r]');
+          if (!b) return;
+          if (b.getAttribute('data-r') === 'print') { fr.contentWindow.focus(); fr.contentWindow.print(); } else back.remove();
+        });
+        back.querySelector('[data-r=close]').focus();
+      });
+    }
+  };
 
   function makeTimer(interval, enabled) {
     var h = null, ticks = [];
@@ -316,12 +759,125 @@
     return t;
   }
 
+  /* ---------- tabs, menus, rich text ---------- */
+  function selectTab(tabs, i, fire) {
+    var btns = tabs.querySelectorAll(':scope > .wb-tabhead > button');
+    var pages = tabs.querySelectorAll(':scope > .wb-tabpage');
+    if (i < 0 || i >= btns.length) return;
+    var before = Array.prototype.findIndex.call(btns, function (b) { return b.getAttribute('aria-selected') === 'true'; });
+    Array.prototype.forEach.call(btns, function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
+    Array.prototype.forEach.call(pages, function (pg, k) { pg.hidden = k !== i; });
+    if (fire && before !== i) tabs.dispatchEvent(new Event('change'));
+  }
+  function initTabs(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('.wb-tabs'), function (tabs) {
+      tabs.querySelector('.wb-tabhead').addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        selectTab(tabs, Array.prototype.indexOf.call(b.parentElement.children, b), true);
+      });
+      tabs.querySelector('.wb-tabhead').addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var i = wrap(tabs).selectedIndex + (e.key === 'ArrowRight' ? 1 : -1);
+        var n = tabs.querySelectorAll(':scope > .wb-tabhead > button').length;
+        selectTab(tabs, (i + n) % n, true);
+        tabs.querySelector('.wb-tabhead [aria-selected="true"]').focus();
+      });
+    });
+  }
+  var openMenu = null;
+  function closeMenu() { if (openMenu) { openMenu.drop.remove(); openMenu.btn.setAttribute('aria-expanded', 'false'); openMenu = null; } }
+  document.addEventListener('mousedown', function (e) { if (openMenu && !openMenu.drop.contains(e.target) && e.target !== openMenu.btn) closeMenu(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && openMenu) { var b = openMenu.btn; closeMenu(); b.focus(); } });
+  function initMenus(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('.wb-menu'), function (nav) {
+      var menus = [];
+      try { menus = JSON.parse(nav.getAttribute('data-items') || '[]'); } catch (e) { menus = []; }
+      Array.prototype.forEach.call(nav.querySelectorAll('.wb-menu-top'), function (btn, mi) {
+        btn.setAttribute('aria-haspopup', 'true');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.addEventListener('click', function () {
+          var was = openMenu && openMenu.btn === btn;
+          closeMenu();
+          if (was) return;
+          var drop = document.createElement('div');
+          drop.className = 'wb-menu-drop';
+          drop.setAttribute('role', 'menu');
+          (menus[mi] ? menus[mi].items : []).forEach(function (it) {
+            if (it.text === '-') { drop.appendChild(document.createElement('hr')); return; }
+            var b = document.createElement('button');
+            b.type = 'button'; b.setAttribute('role', 'menuitem'); b.textContent = it.text;
+            b.addEventListener('click', function () {
+              closeMenu();
+              nav.dispatchEvent(new CustomEvent('itemclicked', { detail: { item: menus[mi].text + '/' + it.text, menu: menus[mi].text, text: it.text } }));
+              if (it.form) openForm(it.form);
+            });
+            drop.appendChild(b);
+          });
+          var r = btn.getBoundingClientRect();
+          drop.style.left = (r.left + window.scrollX) + 'px';
+          drop.style.top = (r.bottom + window.scrollY) + 'px';
+          document.body.appendChild(drop);
+          btn.setAttribute('aria-expanded', 'true');
+          openMenu = { btn: btn, drop: drop };
+          var first = drop.querySelector('button');
+          if (first) first.focus();
+          drop.addEventListener('keydown', function (e) {
+            var list = Array.prototype.slice.call(drop.querySelectorAll('button'));
+            var k = list.indexOf(document.activeElement);
+            if (e.key === 'ArrowDown') { e.preventDefault(); list[(k + 1) % list.length].focus(); }
+            if (e.key === 'ArrowUp') { e.preventDefault(); list[(k - 1 + list.length) % list.length].focus(); }
+          });
+        });
+      });
+    });
+  }
+  function initRich(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('.wb-rtb-bar'), function (bar) {
+      bar.addEventListener('mousedown', function (e) { if (e.target.closest('button')) e.preventDefault(); });
+      bar.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        try { document.execCommand(b.getAttribute('data-cmd'), false, null); } catch (err) { /* old browsers */ }
+        bar.nextElementSibling.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+  }
+  function initCharts(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('.wb-chart'), function (c) {
+      var w = wrap(c);
+      w.redraw();
+      if (window.ResizeObserver) { var ro = new ResizeObserver(function () { w.redraw(); }); ro.observe(c); }
+    });
+  }
+
+  /* ---------- open another form ---------- */
+  function openForm(name, args) {
+    if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) throw new Error('Form names use letters, numbers and _.');
+    try { sessionStorage.setItem('wb-args', JSON.stringify({ name: name, args: args || null })); } catch (e) { /* storage off */ }
+    if (window.WB_PREVIEW && window.parent !== window) { window.parent.postMessage({ wb: 'open', name: name, args: args || null }, '*'); return; }
+    location.href = name + (CFG.ext || '.html');
+  }
+  function argsFor(name) {
+    if (window.WB_PREVIEW) return window.WB_ARGS || null;
+    try {
+      var a = JSON.parse(sessionStorage.getItem('wb-args') || 'null');
+      if (a && a.name === name) return a.args;
+    } catch (e) { /* ignore */ }
+    var q = {};
+    location.search.replace(/^\?/, '').split('&').filter(Boolean).forEach(function (kv) { var p = kv.split('='); q[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || ''); });
+    return Object.keys(q).length ? q : null;
+  }
+
   function makeForm(name) {
     var el = document.getElementById(name);
     if (!el) throw new Error('Form "' + name + '" was not found on this page.');
+    initTabs(el); initMenus(el); initRich(el); initCharts(el);
     var f = {
       el: el, name: name, currentId: null,
       ctl: function (n) { return wrap(document.getElementById(n)); },
+      args: argsFor(name),
+      open: openForm,
       timer: function (n, interval, enabled) { return makeTimer(interval, enabled); },
       get title() { var t = el.querySelector('.wb-titlebar span'); return t ? t.textContent : document.title; },
       set title(v) { var t = el.querySelector('.wb-titlebar span'); if (t) t.textContent = v; document.title = v; },
@@ -330,6 +886,28 @@
       fields: function (table) {
         return Array.prototype.filter.call(el.querySelectorAll('[data-field]'), function (x) { return !table || x.getAttribute('data-field').split('.')[0] === table; });
       },
+      /* Validation: marks wrong fields in red and returns true when every field is right */
+      validate: function (table) {
+        var bad = null;
+        Array.prototype.forEach.call(el.querySelectorAll('[data-required],[data-validate],[data-min],[data-max]'), function (x) {
+          if (table && (x.getAttribute('data-field') || '').split('.')[0] !== table) return;
+          if (x.style.display === 'none' || x.disabled) { showError(x, ''); return; }
+          var m = fieldError(x);
+          showError(x, m);
+          if (m && !bad) bad = x;
+        });
+        if (bad) {
+          var page = bad.closest('.wb-tabpage[hidden]');
+          if (page) { var tabs = page.closest('.wb-tabs'); selectTab(tabs, Number(page.getAttribute('data-page')), true); }
+          var fx = bad.matches('input,select,textarea') ? bad : (bad.querySelector('input,[contenteditable]') || bad);
+          try { fx.focus(); } catch (e) { /* ignore */ }
+        }
+        return !bad;
+      },
+      clearErrors: function () { Array.prototype.forEach.call(el.querySelectorAll('.wb-invalid'), function (x) { showError(x, ''); }); },
+      /* ListSource: fill every list that reads from a table */
+      loadLists: function () { return Promise.all(Array.prototype.map.call(el.querySelectorAll('[data-list-source]'), function (x) { return wrap(x).loadItems(); })); },
+      print: function () { window.print(); },
       getRecord: function (table) {
         var rec = {};
         f.fields(table).forEach(function (x) {
@@ -337,7 +915,8 @@
           if (c.type === 'RadioButton') { if (c.checked) rec[col] = c.text; return; }
           if (c.type === 'CheckBox') { rec[col] = c.checked; return; }
           if (c.type === 'NumericUpDown') { rec[col] = c.value; return; }
-          if (c.type === 'DataGridView' || c.type === 'PictureBox') return;
+          if (c.type === 'ComboBox' || c.type === 'ListBox') { rec[col] = c.selectedValue; return; }
+          if (c.type === 'DataGridView' || c.type === 'PictureBox' || c.type === 'Chart') return;
           rec[col] = c.text;
         });
         return rec;
@@ -350,13 +929,15 @@
           if (!(col in rec)) return;
           if (c.type === 'RadioButton') { c.checked = String(rec[col]) === c.text; return; }
           if (c.type === 'CheckBox') { c.checked = !!rec[col] && rec[col] !== '0'; return; }
-          if (c.type === 'DataGridView') return;
+          if (c.type === 'DataGridView' || c.type === 'Chart') return;
+          if (c.type === 'ComboBox' || c.type === 'ListBox') { c.selectedValue = rec[col]; return; }
           if (c.type === 'PictureBox') { if (rec[col]) c.image = rec[col]; return; }
           c.text = rec[col];
         });
       },
       clear: function (table) {
         f.currentId = null;
+        f.clearErrors();
         f.fields(table).forEach(function (x) {
           var c = wrap(x);
           if (c.type === 'CheckBox' || c.type === 'RadioButton') c.checked = false;
@@ -366,6 +947,7 @@
       },
       /* Save the record: insert when new, update when loaded from a row */
       save: function (table) {
+        if (!f.validate(table)) return Promise.reject(validationError());
         var rec = f.getRecord(table);
         if (f.currentId != null) return data.update(table, f.currentId, rec).then(function () { return Object.assign({ id: f.currentId }, rec); });
         return data.insert(table, rec).then(function (row) { f.currentId = row && row.id != null ? row.id : null; return row; });
@@ -375,12 +957,105 @@
         return data.remove(table, f.currentId).then(function () { f.clear(table); return true; });
       }
     };
+    /* Master-detail grids follow their master */
+    Array.prototype.forEach.call(el.querySelectorAll('.wb-grid[data-master]'), function (g) {
+      var m = document.getElementById(g.getAttribute('data-master'));
+      if (!m) return;
+      var detail = wrap(g), master = wrap(m);
+      var go = function () { detail.loadDetail().catch(report); };
+      master.on(master.type === 'DataGridView' ? 'rowenter' : 'change', go);
+      if (master.type === 'DataGridView') master.on('wbdata', function () { detail.dataSource = []; });
+    });
+    /* Buttons with Action = print or report */
+    Array.prototype.forEach.call(el.querySelectorAll('[data-action]'), function (b) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('data-action') === 'print') { f.print(); return; }
+        var r = b.getAttribute('data-report');
+        if (r) Report.show(r).catch(report);
+      });
+    });
+    /* Native PHP pages: check the fields before the form is sent (Delete, New and Cancel buttons skip the check) */
+    var postEl = el.tagName === 'FORM' ? el : el.querySelector('form.wb-post');
+    if (postEl) {
+      postEl.setAttribute('novalidate', '');
+      postEl.addEventListener('submit', function (e) {
+        var sb = e.submitter;
+        if (sb && (sb.hasAttribute('formnovalidate') || /delete|remove|cancel|new|clear|search|logout/i.test((sb.name || '') + ' ' + (sb.id || '')))) return;
+        if (!f.validate()) e.preventDefault();
+      });
+    }
     return f;
+  }
+
+  var CONTAINERS = { TabControl: 1, GroupBox: 1, Panel: 1 };
+  /* Plain HTML tags: .text, .value, .html and the element's own abilities */
+  var FIELDS = { input: 1, textarea: 1, select: 1 };
+  function tagExtras(ctl, el, tag) {
+    var part = function () {
+      if (tag === 'figure') return el.querySelector('figcaption');
+      if (tag === 'details') return el.querySelector('summary');
+      if (tag === 'fieldset') return el.querySelector('legend');
+      if (el.classList.contains('wb-tagbox')) { var s = el.querySelector(':scope > .wb-tag-text'); if (!s) { s = document.createElement('span'); s.className = 'wb-tag-text'; el.insertBefore(s, el.firstChild); } return s; }
+      return el;
+    };
+    var def = function (name, get, set) { Object.defineProperty(ctl, name, { configurable: true, enumerable: true, get: get, set: set }); };
+    def('tag', function () { return tag; });
+    def('text', function () {
+      if (FIELDS[tag]) return el.type === 'checkbox' || el.type === 'radio' ? (el.checked ? el.value : '') : el.value;
+      return part().textContent;
+    }, function (v) {
+      v = v == null ? '' : String(v);
+      if (FIELDS[tag]) { el.value = v; return; }
+      if (tag === 'img') { el.alt = v; return; }
+      var t = part();
+      if (t === el && (tag === 'p' || tag === 'address' || tag === 'blockquote')) { t.textContent = ''; v.split('\n').forEach(function (line, i) { if (i) t.appendChild(document.createElement('br')); t.appendChild(document.createTextNode(line)); }); }
+      else t.textContent = v;
+    });
+    def('html', function () { return tag === 'template' ? el.innerHTML : part().innerHTML; }, function (v) { if (el.classList.contains('wb-tagbox') && tag !== 'template') part().innerHTML = v; else el.innerHTML = v; });
+    def('value', function () {
+      if (tag === 'progress' || tag === 'meter') return Number(el.value);
+      if (tag === 'input' && (el.type === 'number' || el.type === 'range')) return el.value === '' ? 0 : Number(el.value);
+      if (tag === 'input' && (el.type === 'checkbox' || el.type === 'radio')) return el.checked;
+      if (tag === 'select' && el.multiple) return Array.prototype.filter.call(el.options, function (o) { return o.selected; }).map(function (o) { return o.value; });
+      return 'value' in el ? el.value : ctl.text;
+    }, function (v) {
+      if (tag === 'input' && (el.type === 'checkbox' || el.type === 'radio')) { el.checked = !!v; return; }
+      if (tag === 'select' && el.multiple && Array.isArray(v)) { Array.prototype.forEach.call(el.options, function (o) { o.selected = v.indexOf(o.value) >= 0; }); return; }
+      if ('value' in el) el.value = v; else ctl.text = v;
+    });
+    def('checked', function () { return !!el.checked; }, function (v) { el.checked = !!v; });
+    def('items', function () { if (tag === 'select') return Array.prototype.map.call(el.options, function (o) { return o.text; }); return Array.prototype.map.call(el.querySelectorAll(':scope > li, :scope > dt'), function (x) { return x.textContent; }); },
+      function (list) {
+        list = Array.isArray(list) ? list : [];
+        el.innerHTML = '';
+        list.forEach(function (x) { var n = document.createElement(tag === 'select' ? 'option' : tag === 'dl' ? 'dt' : 'li'); n.textContent = tag === 'dl' ? String(x).split(':')[0] : x; el.appendChild(n); if (tag === 'dl') { var d = document.createElement('dd'); d.textContent = String(x).indexOf(':') < 0 ? '' : String(x).slice(String(x).indexOf(':') + 1).trim(); el.appendChild(d); } });
+      });
+    ['src', 'href', 'open', 'currentTime', 'paused', 'duration', 'volume', 'muted', 'loop', 'max', 'min', 'placeholder'].forEach(function (k) {
+      if (!(k in el)) return;
+      def(k, function () { return el[k]; }, function (v) { el[k] = v; });
+    });
+    ['play', 'pause', 'load', 'show', 'showModal', 'close', 'getContext', 'toDataURL', 'reset', 'submit', 'requestSubmit', 'select'].forEach(function (k) {
+      if (typeof el[k] === 'function') ctl[k] = function () { return el[k].apply(el, arguments); };
+    });
+    ctl.attr = function (name, value) { if (arguments.length < 2) return el.getAttribute(name); if (value == null || value === false) el.removeAttribute(name); else el.setAttribute(name, value === true ? '' : value); return ctl; };
+    /* tables: rows as arrays of cell text; set to an array of arrays or objects */
+    if (tag === 'table') {
+      def('rows', function () { return Array.prototype.map.call(el.querySelectorAll('tbody tr'), function (tr) { return Array.prototype.map.call(tr.cells, function (c) { return c.textContent; }); }); },
+        function (rows) {
+          var tb = el.tBodies[0] || el.appendChild(document.createElement('tbody'));
+          tb.innerHTML = '';
+          (rows || []).forEach(function (r) { var tr = tb.insertRow(); (Array.isArray(r) ? r : Object.keys(r).map(function (k) { return r[k]; })).forEach(function (v) { tr.insertCell().textContent = v == null ? '' : v; }); });
+        });
+    }
+    /* a <form> with no Action stays on the page and runs its Submit event */
+    if (tag === 'form' && el.tagName === 'FORM' && !el.getAttribute('action')) el.addEventListener('submit', function (e) { e.preventDefault(); });
   }
 
   function wire(ctl, evt, fn, domEvt) {
     if (!ctl || typeof fn !== 'function') return;
     ctl.on(domEvt, function (e) {
+      /* events of controls inside a container are not the container's own events */
+      if ((CONTAINERS[ctl.type] || (ctl.el && ctl.el.classList.contains('wb-tagbox'))) && e && e.target && e.target.closest && e.target.closest('[id]') !== ctl.el) return;
       var arg = e && e.detail && typeof e.detail === 'object' ? Object.assign({ originalEvent: e }, e.detail) : e;
       try {
         var r = fn.call(ctl, ctl, arg);
@@ -389,6 +1064,7 @@
     });
   }
   function report(err) {
+    if (err && err.wbValidation) { console.info(err.message); return; }
     console.error(err);
     msgBox(err && err.message ? err.message : String(err), 'Error');
   }
@@ -400,8 +1076,10 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else setTimeout(run, 0);
   }
 
-  window.WB = { version: '1.0', form: makeForm, wrap: wrap, wire: wire, ready: ready, report: report, MessageBox: MessageBox, data: data, api: api };
+  window.WB = { version: '1.2', form: makeForm, open: openForm, wrap: wrap, wire: wire, ready: ready, report: report, MessageBox: MessageBox, data: data, api: api, auth: auth, Report: Report, download: download, printHtml: printHtml };
+  window.Report = Report;
   window.MessageBox = MessageBox;
   window.data = data;
   window.api = api;
+  window.auth = auth;
 })();
