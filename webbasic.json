@@ -32,7 +32,7 @@
       "title": "Index",
       "width": 1280,
       "height": 1920,
-      "backColor": "",
+      "backColor": "#ec0909",
       "font": "Segoe UI",
       "fontSize": 10,
       "opacity": 100,
@@ -337,7 +337,8 @@
       "code": "async function lbl1_Click(sender, e) {\n  \n}\n\nfunction txt2_TextChanged(sender, e) {\n  \n}\n\nasync function pnl1_Click(sender, e) {\n  \n}\n\nasync function Login_Click(sender, e) {\n  alert(\"Something went wrong!\");\n}\n\nasync function div1_Click(sender, e) {\n  \n}\n",
       "phpCode": "",
       "updatedAt": "2026-12-21T07:26:33.764Z",
-      "layoutVersion": 2
+      "layoutVersion": 2,
+      "themeColor": "#fafafa"
     }
   ],
   "images": [],

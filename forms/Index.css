@@ -1,7 +1,7 @@
 /* Index.css - made by WebBasic */
 /* ===== GENERATED: rewritten by WebBasic on every save. Positions and styles from the designer. ===== */
-#Index{width:1280px;font-size:10pt;}
-#Index .wb-client{height:1920px;}
+#Index{width:1280px;font-size:10pt;--wb-bg:#ec0909;}
+#Index .wb-client{height:1920px;background-color:#ec0909;}
 #Index #lbl1{left:440px;width:400px;top:24px;height:40px;z-index:1;font-size:13pt;justify-content:center}
 #Index #div1{left:432px;width:392px;top:128px;height:220px;z-index:2;background-color:#e8fcfd;border-radius:15px;--wb-bg:#e8fcfd}
 #Index #UserName{left:92px;width:100px;top:8px;height:20px;z-index:1}
