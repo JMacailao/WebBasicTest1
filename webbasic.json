@@ -5,11 +5,11 @@
   "exportMode": "js",
   "pwa": true,
   "siteLook": true,
-  "startPage": "m142vjml1wbs",
+  "startPage": "7y1iq80zzxgp",
   "pageScroll": false,
   "scalePages": true,
   "menuBar": false,
-  "siteBg": "",
+  "siteBg": "#aeadad",
   "plainPages": true,
   "siteFg": "",
   "db": {
@@ -407,8 +407,8 @@
       "id": "7y1iq80zzxgp",
       "name": "ADMIN",
       "title": "ADMIN",
-      "width": 1320,
-      "height": 888,
+      "width": 1328,
+      "height": 608,
       "backColor": "",
       "pageBg": "#ffffff",
       "pageFg": "",
@@ -428,7 +428,7 @@
           "x": 0,
           "y": 0,
           "w": 240,
-          "h": 888,
+          "h": 552,
           "z": 0,
           "props": {
             "icon": "",
@@ -713,7 +713,7 @@
           "type": "Tag_div",
           "name": "div3",
           "x": 264,
-          "y": 116,
+          "y": 80,
           "w": 1048,
           "h": 224,
           "z": 8,
@@ -748,7 +748,7 @@
           "type": "PictureBox",
           "name": "pic1",
           "x": 1176,
-          "y": 124,
+          "y": 88,
           "w": 120,
           "h": 100,
           "z": 9,
@@ -776,7 +776,9 @@
             "sizeMode": "zoom",
             "alt": ""
           },
-          "events": {},
+          "events": {
+            "Click": "pic1_Click"
+          },
           "parent": "702l26l1ozxt"
         },
         {
@@ -784,7 +786,7 @@
           "type": "Label",
           "name": "lbl2",
           "x": 276,
-          "y": 138,
+          "y": 102,
           "w": 100,
           "h": 20,
           "z": 10,
@@ -819,7 +821,7 @@
           "type": "TextBox",
           "name": "txt1",
           "x": 344,
-          "y": 136,
+          "y": 100,
           "w": 296,
           "h": 24,
           "z": 11,
@@ -864,7 +866,7 @@
           "type": "Label",
           "name": "lbl3",
           "x": 276,
-          "y": 170,
+          "y": 134,
           "w": 100,
           "h": 20,
           "z": 12,
@@ -900,7 +902,7 @@
           "type": "TextBox",
           "name": "txt2",
           "x": 344,
-          "y": 168,
+          "y": 132,
           "w": 296,
           "h": 24,
           "z": 13,
@@ -946,7 +948,7 @@
           "type": "Label",
           "name": "lbl4",
           "x": 276,
-          "y": 206,
+          "y": 170,
           "w": 100,
           "h": 20,
           "z": 14,
@@ -982,7 +984,7 @@
           "type": "TextBox",
           "name": "txt3",
           "x": 344,
-          "y": 204,
+          "y": 168,
           "w": 296,
           "h": 24,
           "z": 15,
@@ -1028,7 +1030,7 @@
           "type": "Tag_div",
           "name": "div4",
           "x": 264,
-          "y": 384,
+          "y": 344,
           "w": 1048,
           "h": 208,
           "z": 16,
@@ -1063,7 +1065,7 @@
           "type": "Label",
           "name": "lbl5",
           "x": 272,
-          "y": 352,
+          "y": 312,
           "w": 100,
           "h": 20,
           "z": 17,
@@ -1098,7 +1100,7 @@
           "type": "DataGridView",
           "name": "dgv1",
           "x": 280,
-          "y": 392,
+          "y": 352,
           "w": 656,
           "h": 150,
           "z": 18,
@@ -1132,7 +1134,9 @@
             "masterControl": "",
             "detailKey": ""
           },
-          "events": {},
+          "events": {
+            "CellClick": "dgv1_CellClick"
+          },
           "parent": "6m54c9vjw5e1"
         },
         {
@@ -1140,7 +1144,7 @@
           "type": "Button",
           "name": "btn3",
           "x": 1144,
-          "y": 300,
+          "y": 264,
           "w": 152,
           "h": 28,
           "z": 19,
@@ -1165,18 +1169,20 @@
             "dock": "None",
             "anchor": "Top, Left",
             "text": "Save",
-            "action": "none",
+            "action": "submit",
             "report": ""
           },
-          "events": {},
+          "events": {
+            "Click": "btn3_Click"
+          },
           "parent": "702l26l1ozxt"
         },
         {
           "id": "xcdyk2l13d7r",
           "type": "TextBox",
           "name": "txt4",
-          "x": 264,
-          "y": 72,
+          "x": 576,
+          "y": 29,
           "w": 344,
           "h": 30,
           "z": 20,
@@ -1214,14 +1220,14 @@
             "errorText": ""
           },
           "events": {},
-          "parent": null
+          "parent": "ydagt2ka5b6z"
         },
         {
           "id": "fbfp7coy3hif",
           "type": "Button",
           "name": "btn4",
-          "x": 616,
-          "y": 74,
+          "x": 936,
+          "y": 30,
           "w": 80,
           "h": 28,
           "z": 21,
@@ -1250,16 +1256,16 @@
             "report": ""
           },
           "events": {},
-          "parent": null
+          "parent": "ydagt2ka5b6z"
         }
       ],
       "events": {},
       "customHtml": "",
       "customCss": "",
-      "code": "",
+      "code": "async function btn3_Click(sender, e) {\n  \n}\n\nasync function dgv1_CellClick(sender, e) {\n  \n}\n\nasync function pic1_Click(sender, e) {\n  \n}\n",
       "phpCode": "",
       "layoutVersion": 2,
-      "updatedAt": "2026-12-21T09:20:25.908Z",
+      "updatedAt": "2026-12-21T09:48:23.995Z",
       "themeColor": "#ffffff"
     }
   ],

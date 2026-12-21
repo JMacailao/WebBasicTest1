@@ -27,9 +27,22 @@
   var btn4 = Form.ctl('btn4');
 
   /* ===== YOUR CODE: kept exactly as you write it ===== */
+  async function btn3_Click(sender, e) {
+  
+  }
+
+  async function dgv1_CellClick(sender, e) {
+  
+  }
+
+  async function pic1_Click(sender, e) {
+  
+  }
 
 
   /* ===== EVENT WIRING (generated) ===== */
-
+  WB.wire(pic1, 'Click', typeof pic1_Click === 'function' ? pic1_Click : null, 'click');
+  WB.wire(dgv1, 'CellClick', typeof dgv1_CellClick === 'function' ? dgv1_CellClick : null, 'cellclick');
+  WB.wire(btn3, 'Click', typeof btn3_Click === 'function' ? btn3_Click : null, 'click');
 
 })();
