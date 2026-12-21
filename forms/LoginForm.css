@@ -1,12 +1,12 @@
 /* LoginForm.css - made by WebBasic */
 /* ===== GENERATED: rewritten by WebBasic on every save. Positions and styles from the designer. ===== */
-#LoginForm{width:1904px;--wb-bg:#f3f3f3;}
-#LoginForm .wb-client{height:728px;background-color:#f3f3f3;}
+#LoginForm{width:1912px;--wb-bg:#ffffff;}
+#LoginForm .wb-client{height:872px;background-color:#ffffff;}
 /* Design size: kept while the page scales to the window (Settings > Scale pages) */
-#LoginForm{--wb-dw:1904px;--wb-dh:728px}
+#LoginForm{--wb-dw:1912px;--wb-dh:872px}
 /* Fills the browser window; the designer size is the smallest it gets */
-#LoginForm{min-width:1904px}
-#LoginForm .wb-client{min-height:728px}
+#LoginForm{min-width:1912px}
+#LoginForm .wb-client{min-height:872px}
 #LoginForm #pnlSignIn{left:calc(50% - 180px);width:360px;top:calc(50% - 276px);height:300px;z-index:1;background-color:#ffffff;border-radius:8px;--wb-bg:#ffffff}
 #LoginForm #lblTitle{left:calc(50% - 148px);width:296px;top:calc(50% - 126px);height:32px;z-index:1;font-size:16pt;font-weight:bold}
 #LoginForm #lblEmail{left:calc(50% - 148px);width:296px;top:calc(50% - 78px);height:20px;z-index:2}
