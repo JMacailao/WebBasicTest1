@@ -9,12 +9,23 @@
 #ADMIN .wb-client{min-height:888px}
 #ADMIN #div1{left:0px;width:240px;top:0px;height:888px;z-index:1;background-color:#0017c2;--wb-bg:#0017c2}
 #ADMIN #div2{left:240px;width:1624px;top:0px;height:64px;z-index:2;background-color:#62cb85;--wb-bg:#62cb85}
+#ADMIN #div3{left:264px;width:1048px;top:80px;height:224px;z-index:3;background-color:#e0e0e0;--wb-bg:#e0e0e0}
+#ADMIN #div4{left:264px;width:1048px;top:368px;height:208px;z-index:4;background-color:#ededed;--wb-bg:#ededed}
+#ADMIN #lbl5{left:264px;width:100px;top:328px;height:20px;z-index:5;font-size:15pt;font-weight:bold}
 #ADMIN #lbl1{left:8px;width:224px;top:24px;height:20px;z-index:1;font-family:"Arial",sans-serif;font-size:14pt;background-color:#ffffff;border-radius:15px;justify-content:center}
-#ADMIN #btn1{left:0px;width:240px;top:88px;height:28px;z-index:2}
+#ADMIN #btn1{left:0px;width:240px;top:88px;height:28px;z-index:2;background-image:url("../images/1787195456289-ac44cfee-lgc-logo-transpar.webp");background-repeat:no-repeat;background-size:90px 90px;background-position:left 6px center;padding-left:102px}
 #ADMIN #btn2{left:0px;width:240px;top:128px;height:28px;z-index:3}
 #ADMIN #NewBtn{left:32px;width:80px;top:32px;height:28px;z-index:1}
 #ADMIN #NewBtn2{left:136px;width:80px;top:34px;height:28px;z-index:2}
-#ADMIN #Delete_btn{left:240px;width:80px;top:32px;height:28px;z-index:3}
+#ADMIN #Delete_btn{left:240px;width:80px;top:34px;height:28px;z-index:3}
+#ADMIN #pic1{left:912px;width:120px;top:8px;height:100px;z-index:1}
+#ADMIN #lbl2{left:12px;width:100px;top:22px;height:20px;z-index:2}
+#ADMIN #txt1{left:80px;width:296px;top:20px;height:24px;z-index:3}
+#ADMIN #lbl3{left:12px;width:100px;top:54px;height:20px;z-index:4}
+#ADMIN #txt2{left:80px;width:296px;top:52px;height:24px;z-index:5}
+#ADMIN #lbl4{left:12px;width:100px;top:90px;height:20px;z-index:6}
+#ADMIN #txt3{left:80px;width:296px;top:88px;height:24px;z-index:7}
+#ADMIN #dgv1{left:16px;width:656px;top:8px;height:150px;z-index:1}
 
 /* Phone: controls stack top to bottom, left to right */
 @media (max-width:600px){
@@ -22,12 +33,23 @@
   #ADMIN .wb-client{min-height:0}
   #ADMIN #div1{order:1}
   #ADMIN #div2{order:2}
+  #ADMIN #div3{order:3}
+  #ADMIN #lbl5{order:4}
+  #ADMIN #div4{order:5}
   #ADMIN #lbl1{order:1}
   #ADMIN #btn1{order:2}
   #ADMIN #btn2{order:3}
   #ADMIN #NewBtn{order:1}
   #ADMIN #NewBtn2{order:2}
   #ADMIN #Delete_btn{order:3}
+  #ADMIN #lbl2{order:1}
+  #ADMIN #txt1{order:2}
+  #ADMIN #lbl3{order:3}
+  #ADMIN #txt2{order:4}
+  #ADMIN #pic1{order:5}
+  #ADMIN #lbl4{order:6}
+  #ADMIN #txt3{order:7}
+  #ADMIN #dgv1{order:1}
 }
 
 /* ===== YOUR CSS: kept exactly as you write it ===== */
