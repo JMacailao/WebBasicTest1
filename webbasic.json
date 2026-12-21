@@ -5,7 +5,7 @@
   "exportMode": "js",
   "pwa": true,
   "siteLook": true,
-  "startPage": "",
+  "startPage": "44ifdeytm8vi",
   "db": {
     "provider": "none",
     "supabaseUrl": "",
