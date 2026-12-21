@@ -1,5 +1,5 @@
 /* sw.js - made by WebBasic. Lets the pages open offline; online it always gets the newest version. */
-const CACHE = 'wb-q7ckar';
+const CACHE = 'wb-1vm1qrk';
 const FILES = [
   "./",
   "index.html",
@@ -9,9 +9,12 @@ const FILES = [
   "forms/LoginForm.html",
   "forms/LoginForm.css",
   "forms/LoginForm.js",
-  "forms/ADMIN.html",
-  "forms/ADMIN.css",
-  "forms/ADMIN.js",
+  "forms/adminDashboard.html",
+  "forms/adminDashboard.css",
+  "forms/adminDashboard.js",
+  "forms/New.html",
+  "forms/New.css",
+  "forms/New.js",
   "images/1787195456289-ac44cfee-lgc-logo-transpar.webp",
   "manifest.webmanifest"
 ];

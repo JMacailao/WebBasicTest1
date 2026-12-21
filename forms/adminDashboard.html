@@ -6,17 +6,17 @@
 <title>ADMIN</title>
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="../common.css">
-<link rel="stylesheet" href="ADMIN.css">
+<link rel="stylesheet" href="adminDashboard.css">
 <script src="../config/config.js"></script>
 <script src="../common.js" defer></script>
-<script src="ADMIN.js" defer></script>
+<script src="adminDashboard.js" defer></script>
 </head>
 <body class="wb-page wb-site wb-noscroll wb-scale wb-fill">
 <div class="wb-site-main wb-site-start">
 <!-- ===== YOUR HTML (top): kept exactly as you write it ===== -->
 
 <!-- ===== GENERATED: rewritten by WebBasic on every save ===== -->
-<div id="ADMIN" class="wb-form no-frame">
+<div id="adminDashboard" class="wb-form no-frame">
   <div class="wb-client">
     <div id="div1" data-wbtag="div" class="wb-tag wb-tag-div wb-tagbox">
       <label id="lbl1" class="wb-lbl">LGMC</label>
@@ -30,20 +30,7 @@
       <input id="txt4" class="wb-txt" type="text" value="">
       <button id="btn4" class="wb-btn" type="button">Seacrh</button>
     </div>
-    <div id="div3" data-wbtag="div" class="wb-tag wb-tag-div wb-tagbox">
-      <div id="pic1" class="wb-pic wb-pic-empty" role="img" aria-label="Picture"><span></span></div>
-      <label id="lbl2" class="wb-lbl">First Name</label>
-      <input id="txt1" class="wb-txt" type="text" value="">
-      <label id="lbl3" class="wb-lbl">Last Name</label>
-      <input id="txt2" class="wb-txt" type="text" value="">
-      <label id="lbl4" class="wb-lbl">Phone No</label>
-      <input id="txt3" class="wb-txt" type="text" value="">
-      <button id="btn3" class="wb-btn" type="submit">Save</button>
-    </div>
-    <div id="div4" data-wbtag="div" class="wb-tag wb-tag-div wb-tagbox">
-      <div id="dgv1" class="wb-grid" data-columns="id,Document,Date"><table><thead><tr><th>id</th><th>Document</th><th>Date</th></tr></thead><tbody></tbody></table></div>
-    </div>
-    <label id="lbl5" class="wb-lbl">Documents</label>
+    <div id="dgv1" data-fill-form="1" class="wb-grid" data-columns="id,name,email"><table><thead><tr><th>id</th><th>name</th><th>email</th></tr></thead><tbody></tbody></table></div>
   </div>
 </div>
 </div>

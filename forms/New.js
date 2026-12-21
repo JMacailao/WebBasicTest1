@@ -1,0 +1,22 @@
+/* New.js - made by WebBasic */
+/* ===== GENERATED: rewritten by WebBasic on every save ===== */
+(function () {
+  'use strict';
+  var Form = WB.form('New');
+  var div3 = Form.ctl('div3');
+  var pic1 = Form.ctl('pic1');
+  var lbl2 = Form.ctl('lbl2');
+  var txt1 = Form.ctl('txt1');
+  var lbl3 = Form.ctl('lbl3');
+  var txt2 = Form.ctl('txt2');
+  var lbl4 = Form.ctl('lbl4');
+  var txt3 = Form.ctl('txt3');
+  var btn3 = Form.ctl('btn3');
+
+  /* ===== YOUR CODE: kept exactly as you write it ===== */
+
+
+  /* ===== EVENT WIRING (generated) ===== */
+
+
+})();
