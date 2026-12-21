@@ -1,0 +1,22 @@
+/* ADMIN.css - made by WebBasic */
+/* ===== GENERATED: rewritten by WebBasic on every save. Positions and styles from the designer. ===== */
+#ADMIN{width:1888px;}
+#ADMIN .wb-client{height:888px;}
+/* Design size: kept while the page scales to the window (Settings > Scale pages) */
+#ADMIN{--wb-dw:1888px;--wb-dh:888px}
+/* Fills the browser window; the designer size is the smallest it gets */
+#ADMIN{min-width:1888px}
+#ADMIN .wb-client{min-height:888px}
+#ADMIN #div1{left:8px;width:240px;top:8px;height:872px;z-index:1;background-color:#a9fef0;--wb-bg:#a9fef0}
+#ADMIN #lbl1{left:64px;width:100px;top:16px;height:20px;z-index:1;font-family:"Arial",sans-serif;font-size:14pt}
+
+/* Phone: controls stack top to bottom, left to right */
+@media (max-width:600px){
+  #ADMIN{min-width:0}
+  #ADMIN .wb-client{min-height:0}
+  #ADMIN #div1{order:1}
+  #ADMIN #lbl1{order:1}
+}
+
+/* ===== YOUR CSS: kept exactly as you write it ===== */
+

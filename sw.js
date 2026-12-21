@@ -1,5 +1,5 @@
 /* sw.js - made by WebBasic. Lets the pages open offline; online it always gets the newest version. */
-const CACHE = 'wb-442yhu';
+const CACHE = 'wb-naqc7i';
 const FILES = [
   "./",
   "index.html",
@@ -9,6 +9,9 @@ const FILES = [
   "forms/LoginForm.html",
   "forms/LoginForm.css",
   "forms/LoginForm.js",
+  "forms/ADMIN.html",
+  "forms/ADMIN.css",
+  "forms/ADMIN.js",
   "manifest.webmanifest"
 ];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
