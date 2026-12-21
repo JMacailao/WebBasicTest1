@@ -5,7 +5,7 @@
 /* Fills the browser window; the designer size is the smallest it gets */
 #LoginForm{min-width:1904px}
 #LoginForm .wb-client{min-height:728px}
-#LoginForm #pnlSignIn{left:calc(50% - 920px);width:360px;top:calc(50% - 324px);height:300px;z-index:1;background-color:#ffffff;border-radius:8px;--wb-bg:#ffffff}
+#LoginForm #pnlSignIn{left:calc(50% - 180px);width:360px;top:calc(50% - 244px);height:300px;z-index:1;background-color:#ffffff;border-radius:8px;--wb-bg:#ffffff}
 #LoginForm #lblTitle{left:calc(50% - 148px);width:296px;top:calc(50% - 126px);height:32px;z-index:1;font-size:16pt;font-weight:bold}
 #LoginForm #lblEmail{left:calc(50% - 148px);width:296px;top:calc(50% - 78px);height:20px;z-index:2}
 #LoginForm #txtEmail{left:calc(50% - 148px);width:296px;top:calc(50% - 56px);height:28px;z-index:3}
