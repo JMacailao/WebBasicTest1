@@ -5,6 +5,9 @@
   var Form = WB.form('ADMIN');
   var div1 = Form.ctl('div1');
   var lbl1 = Form.ctl('lbl1');
+  var btn1 = Form.ctl('btn1');
+  var btn2 = Form.ctl('btn2');
+  var div2 = Form.ctl('div2');
 
   /* ===== YOUR CODE: kept exactly as you write it ===== */
 
