@@ -2,8 +2,9 @@
 /* ===== GENERATED: rewritten by WebBasic on every save. Positions and styles from the designer. ===== */
 #Index{width:1280px;font-size:10pt;}
 #Index .wb-client{height:1920px;}
-#Index #pnl1{left:488px;width:288px;top:296px;height:192px;z-index:1;background-color:#b1c624;border-radius:15px;--wb-bg:#b1c624}
-#Index #lbl1{left:432px;width:400px;top:216px;height:40px;z-index:2;font-size:13pt;justify-content:center}
+#Index #pnl1{left:496px;width:288px;top:104px;height:192px;z-index:1;background-color:#b1c624;border-radius:15px;--wb-bg:#b1c624}
+#Index #lbl1{left:440px;width:400px;top:24px;height:40px;z-index:2;font-size:13pt;justify-content:center}
+#Index #pnl2{left:368px;width:576px;top:320px;height:184px;z-index:3;background-color:#8f6161;--wb-bg:#8f6161}
 #Index #UserName{left:24px;width:100px;top:16px;height:20px;z-index:1}
 #Index #txt1{left:24px;width:232px;top:40px;height:24px;z-index:2;border-radius:15px}
 #Index #Password{left:24px;width:100px;top:72px;height:20px;z-index:3}
@@ -14,6 +15,7 @@
 @media (max-width:600px){
   #Index #lbl1{order:1}
   #Index #pnl1{order:2}
+  #Index #pnl2{order:3}
   #Index #UserName{order:1}
   #Index #txt1{order:2}
   #Index #Password{order:3}

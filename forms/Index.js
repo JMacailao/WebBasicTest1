@@ -10,6 +10,7 @@
   var Password = Form.ctl('Password');
   var txt2 = Form.ctl('txt2');
   var Login = Form.ctl('Login');
+  var pnl2 = Form.ctl('pnl2');
 
   /* ===== YOUR CODE: kept exactly as you write it ===== */
   async function lbl1_Click(sender, e) {
