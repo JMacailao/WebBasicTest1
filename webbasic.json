@@ -76,47 +76,14 @@
           "parent": null
         },
         {
-          "id": "cwvj8c37psy2",
-          "type": "Panel",
-          "name": "pnl1",
-          "x": 496,
-          "y": 104,
-          "w": 288,
-          "h": 192,
-          "z": -1,
-          "props": {
-            "font": "",
-            "fontSize": 9,
-            "bold": false,
-            "italic": false,
-            "foreColor": "",
-            "backColor": "#b1c624",
-            "enabled": true,
-            "visible": true,
-            "opacity": 100,
-            "radius": 15,
-            "tabIndex": 0,
-            "tooltip": "",
-            "cssClass": "",
-            "dataField": "",
-            "dock": "None",
-            "anchor": "Top, Left",
-            "borderStyle": "fixedSingle"
-          },
-          "events": {
-            "Click": "pnl1_Click"
-          },
-          "parent": null
-        },
-        {
           "id": "vkapye7zqe6j",
           "type": "Label",
           "name": "UserName",
-          "x": 520,
-          "y": 120,
+          "x": 524,
+          "y": 136,
           "w": 100,
           "h": 20,
-          "z": 1,
+          "z": 7,
           "props": {
             "font": "",
             "fontSize": 9,
@@ -138,17 +105,17 @@
             "textAlign": "left"
           },
           "events": {},
-          "parent": "cwvj8c37psy2"
+          "parent": "krvetjs2369v"
         },
         {
           "id": "q216e4i9qgom",
           "type": "TextBox",
           "name": "txt1",
           "x": 520,
-          "y": 144,
+          "y": 168,
           "w": 232,
-          "h": 24,
-          "z": 2,
+          "h": 32,
+          "z": 7,
           "props": {
             "font": "",
             "fontSize": 9,
@@ -180,17 +147,17 @@
             "errorText": ""
           },
           "events": {},
-          "parent": "cwvj8c37psy2"
+          "parent": "krvetjs2369v"
         },
         {
           "id": "sxwzwt05qkus",
           "type": "Label",
           "name": "Password",
-          "x": 520,
-          "y": 176,
+          "x": 524,
+          "y": 204,
           "w": 100,
           "h": 20,
-          "z": 3,
+          "z": 7,
           "props": {
             "font": "",
             "fontSize": 9,
@@ -212,17 +179,17 @@
             "textAlign": "left"
           },
           "events": {},
-          "parent": "cwvj8c37psy2"
+          "parent": "krvetjs2369v"
         },
         {
           "id": "cyp3dd0nqolh",
           "type": "TextBox",
           "name": "txt2",
           "x": 520,
-          "y": 200,
-          "w": 232,
-          "h": 24,
-          "z": 4,
+          "y": 232,
+          "w": 240,
+          "h": 32,
+          "z": 7,
           "props": {
             "font": "",
             "fontSize": 9,
@@ -257,17 +224,17 @@
             "TextChanged": "txt2_TextChanged"
           },
           "locked": false,
-          "parent": "cwvj8c37psy2"
+          "parent": "krvetjs2369v"
         },
         {
           "id": "8sifnadcqu1g",
           "type": "Button",
           "name": "Login",
-          "x": 672,
-          "y": 232,
-          "w": 80,
+          "x": 546,
+          "y": 272,
+          "w": 164,
           "h": 28,
-          "z": 5,
+          "z": 7,
           "props": {
             "font": "",
             "fontSize": 9,
@@ -292,16 +259,16 @@
           "events": {
             "Click": "Login_Click"
           },
-          "parent": "cwvj8c37psy2"
+          "parent": "krvetjs2369v"
         },
         {
-          "id": "ltornz80hw1i",
-          "type": "Panel",
-          "name": "pnl2",
-          "x": 368,
-          "y": 320,
-          "w": 576,
-          "h": 184,
+          "id": "krvetjs2369v",
+          "type": "Tag_div",
+          "name": "div1",
+          "x": 432,
+          "y": 128,
+          "w": 392,
+          "h": 220,
           "z": 6,
           "props": {
             "font": "",
@@ -309,7 +276,7 @@
             "bold": false,
             "italic": false,
             "foreColor": "",
-            "backColor": "#8f6161",
+            "backColor": "#e8fcfd",
             "enabled": true,
             "visible": true,
             "opacity": 100,
@@ -320,18 +287,55 @@
             "dataField": "",
             "dock": "None",
             "anchor": "Top, Left",
-            "borderStyle": "fixedSingle"
+            "attrs": [],
+            "content": ""
+          },
+          "events": {
+            "Click": "div1_Click"
+          },
+          "parent": null
+        },
+        {
+          "id": "bapc4ckt5f0k",
+          "type": "Tag_a",
+          "name": "a1",
+          "x": 598,
+          "y": 312,
+          "w": 76,
+          "h": 20,
+          "z": 8,
+          "props": {
+            "font": "",
+            "fontSize": 9,
+            "bold": false,
+            "italic": false,
+            "foreColor": "",
+            "backColor": "",
+            "enabled": true,
+            "visible": true,
+            "opacity": 100,
+            "radius": 0,
+            "tabIndex": 0,
+            "tooltip": "",
+            "cssClass": "",
+            "dataField": "",
+            "dock": "None",
+            "anchor": "Top, Left",
+            "attrs": [],
+            "content": "Register",
+            "href": "https://example.com",
+            "target": "_self"
           },
           "events": {},
-          "parent": null
+          "parent": "krvetjs2369v"
         }
       ],
       "events": {},
       "customHtml": "",
       "customCss": "",
-      "code": "async function lbl1_Click(sender, e) {\n  \n}\n\nfunction txt2_TextChanged(sender, e) {\n  \n}\n\nasync function pnl1_Click(sender, e) {\n  \n}\n\nasync function Login_Click(sender, e) {\n  alert(\"Something went wrong!\");\n}\n",
+      "code": "async function lbl1_Click(sender, e) {\n  \n}\n\nfunction txt2_TextChanged(sender, e) {\n  \n}\n\nasync function pnl1_Click(sender, e) {\n  \n}\n\nasync function Login_Click(sender, e) {\n  alert(\"Something went wrong!\");\n}\n\nasync function div1_Click(sender, e) {\n  \n}\n",
       "phpCode": "",
-      "updatedAt": "2026-12-21T07:03:26.838Z",
+      "updatedAt": "2026-12-21T07:23:00.146Z",
       "layoutVersion": 2
     }
   ],
