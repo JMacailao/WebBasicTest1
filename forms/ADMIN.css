@@ -7,11 +7,14 @@
 /* Fills the browser window; the designer size is the smallest it gets */
 #ADMIN{min-width:1888px}
 #ADMIN .wb-client{min-height:888px}
-#ADMIN #div1{left:8px;width:240px;top:8px;height:872px;z-index:1;background-color:#0017c2;--wb-bg:#0017c2}
-#ADMIN #div2{left:248px;width:1624px;top:8px;height:48px;z-index:2;background-color:#62cb85;--wb-bg:#62cb85}
+#ADMIN #div1{left:0px;width:240px;top:0px;height:872px;z-index:1;background-color:#0017c2;--wb-bg:#0017c2}
+#ADMIN #div2{left:240px;width:1624px;top:0px;height:64px;z-index:2;background-color:#62cb85;--wb-bg:#62cb85}
 #ADMIN #lbl1{left:8px;width:224px;top:24px;height:20px;z-index:1;font-family:"Arial",sans-serif;font-size:14pt;background-color:#ffffff;border-radius:15px;justify-content:center}
 #ADMIN #btn1{left:0px;width:240px;top:88px;height:28px;z-index:2}
 #ADMIN #btn2{left:0px;width:240px;top:128px;height:28px;z-index:3}
+#ADMIN #NewBtn{left:32px;width:80px;top:32px;height:28px;z-index:1}
+#ADMIN #NewBtn2{left:136px;width:80px;top:30px;height:28px;z-index:2}
+#ADMIN #Delete_btn{left:240px;width:80px;top:32px;height:28px;z-index:3}
 
 /* Phone: controls stack top to bottom, left to right */
 @media (max-width:600px){
@@ -22,6 +25,9 @@
   #ADMIN #lbl1{order:1}
   #ADMIN #btn1{order:2}
   #ADMIN #btn2{order:3}
+  #ADMIN #NewBtn{order:1}
+  #ADMIN #NewBtn2{order:2}
+  #ADMIN #Delete_btn{order:3}
 }
 
 /* ===== YOUR CSS: kept exactly as you write it ===== */
