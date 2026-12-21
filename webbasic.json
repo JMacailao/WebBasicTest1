@@ -407,7 +407,7 @@
       "id": "7y1iq80zzxgp",
       "name": "ADMIN",
       "title": "ADMIN",
-      "width": 1888,
+      "width": 1320,
       "height": 888,
       "backColor": "",
       "pageBg": "",
@@ -501,7 +501,7 @@
           "h": 28,
           "z": 2,
           "props": {
-            "icon": "1787195456289-ac44cfee-lgc-logo-transpar.webp",
+            "icon": "",
             "iconPos": "before",
             "iconSize": 90,
             "font": "",
@@ -1028,7 +1028,7 @@
           "type": "Tag_div",
           "name": "div4",
           "x": 264,
-          "y": 404,
+          "y": 384,
           "w": 1048,
           "h": 208,
           "z": 16,
@@ -1062,8 +1062,8 @@
           "id": "v68dtws4wjhk",
           "type": "Label",
           "name": "lbl5",
-          "x": 264,
-          "y": 364,
+          "x": 272,
+          "y": 352,
           "w": 100,
           "h": 20,
           "z": 17,
@@ -1098,7 +1098,7 @@
           "type": "DataGridView",
           "name": "dgv1",
           "x": 280,
-          "y": 412,
+          "y": 392,
           "w": 656,
           "h": 150,
           "z": 18,
@@ -1259,7 +1259,7 @@
       "code": "",
       "phpCode": "",
       "layoutVersion": 2,
-      "updatedAt": "2026-12-21T09:16:13.532Z"
+      "updatedAt": "2026-12-21T09:17:59.132Z"
     }
   ],
   "images": [
