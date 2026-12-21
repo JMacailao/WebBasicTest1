@@ -1,14 +1,11 @@
 /* sw.js - made by WebBasic. Lets the forms open offline. */
-const CACHE = 'wb-1usynlx';
+const CACHE = 'wb-1is58sv';
 const FILES = [
   "./",
   "index.html",
   "common.css",
   "common.js",
   "config/config.js",
-  "forms/CustomerEntry.html",
-  "forms/CustomerEntry.css",
-  "forms/CustomerEntry.js",
   "forms/Index.html",
   "forms/Index.css",
   "forms/Index.js",
