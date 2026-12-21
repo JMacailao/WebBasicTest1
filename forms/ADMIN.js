@@ -22,6 +22,9 @@
   var div4 = Form.ctl('div4');
   var lbl5 = Form.ctl('lbl5');
   var dgv1 = Form.ctl('dgv1');
+  var btn3 = Form.ctl('btn3');
+  var txt4 = Form.ctl('txt4');
+  var btn4 = Form.ctl('btn4');
 
   /* ===== YOUR CODE: kept exactly as you write it ===== */
 
