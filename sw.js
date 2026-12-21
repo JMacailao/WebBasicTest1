@@ -1,5 +1,5 @@
 /* sw.js - made by WebBasic. Lets the pages open offline; online it always gets the newest version. */
-const CACHE = 'wb-1lebbhr';
+const CACHE = 'wb-1a4k0x7';
 const FILES = [
   "./",
   "index.html",
