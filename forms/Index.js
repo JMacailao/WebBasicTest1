@@ -33,11 +33,17 @@
   
   }
 
+  async function Form_Load(sender, e) {
+  
+  }
+
 
   /* ===== EVENT WIRING (generated) ===== */
   WB.wire(lbl1, 'Click', typeof lbl1_Click === 'function' ? lbl1_Click : null, 'click');
   WB.wire(div1, 'Click', typeof div1_Click === 'function' ? div1_Click : null, 'click');
   WB.wire(txt2, 'TextChanged', typeof txt2_TextChanged === 'function' ? txt2_TextChanged : null, 'input');
   WB.wire(Login, 'Click', typeof Login_Click === 'function' ? Login_Click : null, 'click');
-
+  WB.ready(async function () {
+    if (typeof Form_Load === 'function') await Form_Load(Form, {});
+  });
 })();
